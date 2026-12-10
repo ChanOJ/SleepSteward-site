@@ -3,6 +3,6 @@
   "storage_zone": "sleepsteward",
   "pullzone": "sleepsteward",
   "hostname": "sleepsteward.mach73.eu",
-  "attach_hostname": false,
+  "attach_hostname": true,
   "not_found_page": "/404.html"
 }

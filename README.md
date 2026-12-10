@@ -93,9 +93,12 @@ steps):
 3. Once it resolves to bunny.net: `attach_hostname: true` in a pull request, then apply (the
    certificate is issued then; HTTPS fails for those few minutes), then the weekly smoke test by
    hand.
-4. In ChanOJ/SleepSteward, **Settings > Pages**: remove the custom domain, then unpublish. Keep the
-   TXT `_github-pages-challenge-ChanOJ.sleepsteward` (domain verification of the account).
-   `chanoj.github.io/SleepSteward/...` no longer redirects then.
+4. In ChanOJ/SleepSteward, **Settings > Pages**: remove the custom domain, then unpublish.
+   `chanoj.github.io/SleepSteward/...` no longer redirects then. The TXT
+   `_github-pages-challenge-ChanOJ.sleepsteward` (GitHub's domain verification) is no longer
+   needed once no record points to GitHub.
+
+Done on 2026-12-10: CNAME switched, hostname attached.
 
 ## Script
 
