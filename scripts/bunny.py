@@ -34,7 +34,7 @@ def api_key() -> str:
 
 
 def request(method: str, url: str, headers: dict, data: bytes | None = None) -> bytes:
-    """HTTP request with retries on network errors and 5xx answers."""
+    """HTTP request with retries on network errors, 429 and 5xx answers."""
     for attempt in range(1, RETRIES + 1):
         req = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
@@ -42,7 +42,7 @@ def request(method: str, url: str, headers: dict, data: bytes | None = None) -> 
                 return resp.read()
         except urllib.error.HTTPError as e:
             body = e.read().decode(errors="replace")[:300]
-            if e.code < 500 or attempt == RETRIES:
+            if (e.code < 500 and e.code != 429) or attempt == RETRIES:
                 raise RuntimeError(f"{method} {url} -> HTTP {e.code}: {body}") from None
         except urllib.error.URLError as e:
             if attempt == RETRIES:

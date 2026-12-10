@@ -62,6 +62,8 @@ resource "bunnynet_pullzone" "this" {
   # "long_cache" below).
   cache_expiration_time         = 2592000
   cache_expiration_time_browser = 600
+  # The query string is part of the cache key: each ?v=<hash> is its own file.
+  cache_vary = ["querystring"]
 
   # TLS security level: "Compatible" drops TLS 1.0/1.1 and the weak RSA/CBC cipher suites.
   tls_level   = "Compatible"
@@ -174,10 +176,11 @@ resource "bunnynet_pullzone_edgerule" "folder_slash" {
   priority    = 4
   match_type  = "MatchAny"
 
-  triggers = [{
+  # bunny.net takes at most 5 patterns per trigger: one trigger per group of 5 folders.
+  triggers = [for group in chunklist(local.folders, 5) : {
     type       = "Url"
     match_type = "MatchAny"
-    patterns   = [for f in local.folders : "*/${f}"]
+    patterns   = [for f in group : "*/${f}"]
     parameter1 = null
     parameter2 = null
   }]
@@ -203,6 +206,25 @@ resource "bunnynet_pullzone_edgerule" "long_cache" {
   }]
 
   actions = [{ type = "OverrideBrowserCacheTime", parameter1 = "31536000", parameter2 = null, parameter3 = null }]
+}
+
+# 6. Text files (llms.txt holds UTF-8): bunny.net sends text/plain without a charset.
+resource "bunnynet_pullzone_edgerule" "text_charset" {
+  pullzone    = bunnynet_pullzone.this.id
+  description = "Text files: Content-Type with charset utf-8"
+  enabled     = true
+  priority    = 6
+  match_type  = "MatchAny"
+
+  triggers = [{
+    type       = "UrlExtension"
+    match_type = "MatchAny"
+    patterns   = ["txt"]
+    parameter1 = null
+    parameter2 = null
+  }]
+
+  actions = [{ type = "SetResponseHeader", parameter1 = "Content-Type", parameter2 = "text/plain; charset=utf-8", parameter3 = null }]
 }
 
 output "storage_zone_name" {
