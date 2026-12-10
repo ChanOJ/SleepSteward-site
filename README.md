@@ -74,6 +74,7 @@ leaves out ClamStop Lite (`LITE_ON_SALE = False`: the template parts between `<!
   pages use relative paths. The rule lists the folders of `site/`, so adding a folder (a new
   guide) changes the infra plan: apply it after the merge.
 - Missing pages get `404.html` (status 404).
+- `.txt` files get `Content-Type: text/plain; charset=utf-8` (bunny.net sends no charset).
 - Access logs keep no IP address (`log_anonymized_style = "Drop"`) and bunny.net deletes them
   after 3 days: the privacy texts say so (`faq.privacy.site`). Change them together.
 - An `infra/` change needs a manual apply after the merge:
