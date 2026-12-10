@@ -80,8 +80,9 @@ leaves out ClamStop Lite (`LITE_ON_SALE = False`: the template parts between `<!
   after 3 days: the privacy texts say so (`faq.privacy.site`). Change them together.
 - An `infra/` change needs a manual apply after the merge:
   `gh workflow run infra.yml --ref main -f action=apply`, then pull the state commit. The apply
-  pushes that commit to `main`: the ruleset "main" (pull request, squash only, check "Build the
-  site", no deletion or force push) lets GitHub Actions bypass it.
+  pushes that commit to `main`, so `main` has only the ruleset "protect-default-branch" (no
+  deletion, no force push), as the old-site repositories: on a personal account GitHub Actions
+  cannot bypass a ruleset, and a pull request rule would reject that commit.
 
 ## Moving the DNS (from GitHub Pages, 2026-12)
 
