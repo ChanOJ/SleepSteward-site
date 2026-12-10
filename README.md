@@ -72,14 +72,17 @@ leaves out ClamStop Lite (`LITE_ON_SALE = False`: the template parts between `<!
   `X-Frame-Options`, `Permissions-Policy`, COOP/CORP. A new external resource needs both policies.
 - A folder without its final slash (`/fr`) is redirected to it (`/fr/`), as GitHub Pages did: the
   pages use relative paths. The rule lists the folders of `site/`, so adding a folder (a new
-  guide) changes the infra plan: apply it after the merge.
+  guide) changes the infra plan: apply it after the merge. Its target `{{path}}/` carries the
+  query string too, so `/fr?x=1` lands on `/fr?x=1/` (404): accepted, every link has the slash.
 - Missing pages get `404.html` (status 404).
 - `.txt` files get `Content-Type: text/plain; charset=utf-8` (bunny.net sends no charset).
 - Access logs keep no IP address (`log_anonymized_style = "Drop"`) and bunny.net deletes them
   after 3 days: the privacy texts say so (`faq.privacy.site`). Change them together.
 - An `infra/` change needs a manual apply after the merge:
   `gh workflow run infra.yml --ref main -f action=apply`, then pull the state commit. The apply
-  pushes that commit to `main`: a ruleset on `main` must let GitHub Actions bypass it.
+  pushes that commit to `main`, so `main` has only the ruleset "protect-default-branch" (no
+  deletion, no force push), as the old-site repositories: on a personal account GitHub Actions
+  cannot bypass a ruleset, and a pull request rule would reject that commit.
 
 ## Moving the DNS (from GitHub Pages, 2026-12)
 
@@ -150,7 +153,9 @@ The home page shows the open menu, then the settings window (`img/menu-settings-
 an animated PNG), in each language that has captures of the open menu in `src/menu/` (light and dark); the
 others show the settings alone. With reduced motion, the settings alone. Refresh with
 `scripts/menu-animation.sh` after the app's `scripts/screenshots.sh` (header of the script: how
-to capture the menu). The app's README shows the English one from the website.
+to capture the menu); it assembles the frames with `scripts/apng.py`. Besides these pages, the
+app's README shows the English one from the website, and the mach73.eu card copies the English
+and French ones (below): check both after a refresh.
 
 ## mach73.eu card
 
