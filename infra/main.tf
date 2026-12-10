@@ -174,10 +174,11 @@ resource "bunnynet_pullzone_edgerule" "folder_slash" {
   priority    = 4
   match_type  = "MatchAny"
 
-  triggers = [{
+  # bunny.net takes at most 5 patterns per trigger: one trigger per group of 5 folders.
+  triggers = [for group in chunklist(local.folders, 5) : {
     type       = "Url"
     match_type = "MatchAny"
-    patterns   = [for f in local.folders : "*/${f}"]
+    patterns   = [for f in group : "*/${f}"]
     parameter1 = null
     parameter2 = null
   }]
