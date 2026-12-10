@@ -1,12 +1,16 @@
 // Draws the favicons from the app icon: site/favicon.ico (16, 32 and 48 px, for what asks for
 // that file) and site/img/icon-96.png (search engines want a multiple of 48 px). macOS only;
 // run again after changing the icon:
-//   swift site/src/favicons.swift
+//   swift src/favicons.swift
 import AppKit
 
 let source = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-let site = source.deletingLastPathComponent()
-let iconFile = site.deletingLastPathComponent().appendingPathComponent("Resources/AppIcon.icns")
+let repository = source.deletingLastPathComponent()
+let site = repository.appendingPathComponent("site")
+// The app's icon, from its clone next to this repository (or SLEEPSTEWARD_APP), as checked out.
+let app = ProcessInfo.processInfo.environment["SLEEPSTEWARD_APP"].map { URL(fileURLWithPath: $0) }
+    ?? repository.deletingLastPathComponent().appendingPathComponent("SleepSteward")
+let iconFile = app.appendingPathComponent("Resources/AppIcon.icns")
 guard let icon = NSImage(contentsOf: iconFile) else { fatalError("cannot read \(iconFile.path)") }
 
 func png(_ pixels: Int) -> Data {

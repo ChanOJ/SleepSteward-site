@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward：有工作时保持唤醒，完成后进入睡眠。">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../../img/icon-256.png">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../site.js"></script>
+  <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/zh-Hans/lid-closed/#article", "headline": "如何让 MacBook 合盖时保持唤醒？", "description": "如何让 MacBook 合盖时保持唤醒：合盖模式、pmset disablesleep 及其局限，或带发热和电池保护措施的\"保持唤醒\"。", "inLanguage": "zh-Hans", "url": "https://sleepsteward.mach73.eu/zh-Hans/lid-closed/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/zh-Hans/lid-closed/", "image": "https://sleepsteward.mach73.eu/img/og-zh-Hans.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "zh-Hans", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "让 MacBook 合盖保持唤醒安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "放在桌上、周围通风良好时，是安全的：macOS 在合盖模式下也是这样做的。放在包里时，正在忙碌的 Mac 可能发热。如果 Mac 温度很高或电量不足，Sleep Steward 会让它进入睡眠，还可以要求连接电源适配器。"}}, {"@type": "Question", "name": "内建显示器会一直亮着吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。合盖时，Sleep Steward 会关闭内建显示器。外接显示器按照设置中\"保持唤醒\"标签页里的\"保持唤醒时的屏幕\"处理。"}}, {"@type": "Question", "name": "没有外接显示器时也有效吗？", "acceptedAnswer": {"@type": "Answer", "text": "有效，使用电池时也可以。Sleep Steward 的后台服务使用与 pmset disablesleep 相同的系统设置，仅在保持唤醒期间使用，之后以及卸载 App 时会恢复原设置。"}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="主导航">
@@ -76,8 +76,8 @@ sudo pmset -a disablesleep 0</code></pre>
       <p>在 Sleep Steward 菜单中选择<strong>保持唤醒</strong>：持续 5 分钟到 8 小时、直到指定时间，或直到你将其关闭。Mac 合盖时保持唤醒，使用电池时也可以，内建显示器会关闭。在设置中，<strong>规则</strong>可以自动做到这一点，根据电源适配器、外接显示器、时间和星期来决定。如果 Mac 温度很高或电量低于 20%，保护措施会停止保持唤醒；在<strong>安全</strong>标签页中还可以要求连接电源适配器，或设定最长时间。</p>
       <figure class="shot shot-safety">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-zh-Hans-dark.png" width="640" height="601">
-    <img src="../../img/safety-zh-Hans-light.png" width="640" height="601" alt="Sleep Steward 设置的&quot;安全&quot;标签页，&quot;这些设置在合盖时生效&quot;：&quot;Mac 过热时睡眠&quot;已打开，&quot;电量低于此值时睡眠&quot;设为 20%，&quot;电量低时休眠&quot;设为 10%。">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-zh-Hans-dark.png?v=bebb0d3853" width="640" height="601">
+    <img src="../../img/safety-zh-Hans-light.png?v=9261d4a586" width="640" height="601" alt="Sleep Steward 设置的&quot;安全&quot;标签页，&quot;这些设置在合盖时生效&quot;：&quot;Mac 过热时睡眠&quot;已打开，&quot;电量低于此值时睡眠&quot;设为 20%，&quot;电量低时休眠&quot;设为 10%。">
   </picture>
   <figcaption>&quot;安全&quot;标签页：合盖时生效的保护措施。</figcaption>
 </figure>

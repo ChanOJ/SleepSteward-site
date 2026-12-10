@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward: 作業中はスリープせず、終わったらスリープ。">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../../img/icon-256.png">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../site.js"></script>
+  <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/ja/lid-closed/#article", "headline": "ふたを閉じたままMacBookをスリープさせないには？", "description": "ふたを閉じたままMacBookをスリープさせない方法：クラムシェルモード、pmset disablesleepとその制限、熱とバッテリーの保護機能付きのスリープ防止。", "inLanguage": "ja", "url": "https://sleepsteward.mach73.eu/ja/lid-closed/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/ja/lid-closed/", "image": "https://sleepsteward.mach73.eu/img/og-ja.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "ja", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "ふたを閉じたままMacBookをスリープさせなくても安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "風通しのよいデスクの上なら安全です。macOSもクラムシェルモードで同じことをしています。バッグの中では、負荷のかかったMacは熱くなることがあります。Sleep Stewardは、Macが非常に熱くなるかバッテリー残量が少なくなるとスリープさせ、電源アダプタを必須にすることもできます。"}}, {"@type": "Question", "name": "内蔵ディスプレイはついたままですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ふたを閉じると、Sleep Stewardは内蔵ディスプレイをオフにします。外部ディスプレイは、設定の\"スリープ防止\"タブにある\"スリープ防止中の画面\"に従います。"}}, {"@type": "Question", "name": "外部ディスプレイがなくても使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、バッテリー使用時でも使えます。Sleep Stewardのバックグラウンドサービスは、pmset disablesleepと同じシステム設定をスリープ防止中だけ使い、終わったときとアプリをアンインストールしたときに元に戻します。"}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="メイン">
@@ -76,8 +76,8 @@ sudo pmset -a disablesleep 0</code></pre>
       <p>Sleep Stewardのメニューで<strong>スリープ防止</strong>を選びます（5分〜8時間、指定の時刻まで、またはオフにするまで）。ふたを閉じていても、バッテリー使用時でも、内蔵ディスプレイをオフにしたままMacはスリープしません。設定の<strong>ルール</strong>を使えば、電源アダプタ、外部ディスプレイ、時刻、曜日に応じて自動でスリープを防げます。Macが非常に熱くなるか、バッテリー残量が20%を下回ると、保護機能がスリープ防止を終了します。<strong>安全</strong>タブでは、電源アダプタを必須にしたり、最長時間を設定したりすることもできます。</p>
       <figure class="shot shot-safety">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-ja-dark.png" width="640" height="614">
-    <img src="../../img/safety-ja-light.png" width="640" height="614" alt="Sleep Stewardの設定の&quot;安全&quot;タブ。&quot;これらの設定は、ふたを閉じているときに適用されます&quot;の下で、&quot;Macが熱くなったらスリープ&quot;がオン、&quot;バッテリー残量が次を下回ったらスリープ&quot;が20%、&quot;バッテリー残量が少ないときはハイバネーション&quot;が10%に設定されています。">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-ja-dark.png?v=1a9cc87a84" width="640" height="614">
+    <img src="../../img/safety-ja-light.png?v=e22f690af5" width="640" height="614" alt="Sleep Stewardの設定の&quot;安全&quot;タブ。&quot;これらの設定は、ふたを閉じているときに適用されます&quot;の下で、&quot;Macが熱くなったらスリープ&quot;がオン、&quot;バッテリー残量が次を下回ったらスリープ&quot;が20%、&quot;バッテリー残量が少ないときはハイバネーション&quot;が10%に設定されています。">
   </picture>
   <figcaption>&quot;安全&quot;タブ：ふたを閉じているときに働く保護機能。</figcaption>
 </figure>

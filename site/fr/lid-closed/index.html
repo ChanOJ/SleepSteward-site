@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward : allumé tant qu&#x27;il y a du travail, en veille quand c&#x27;est terminé.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../../img/icon-256.png">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../site.js"></script>
+  <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/fr/lid-closed/#article", "headline": "Comment garder mon MacBook allumé capot fermé ?", "description": "Garder un MacBook allumé capot fermé : le mode clamshell, pmset disablesleep et ses limites, ou le maintien en éveil avec des protections (chaleur, batterie).", "inLanguage": "fr", "url": "https://sleepsteward.mach73.eu/fr/lid-closed/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/fr/lid-closed/", "image": "https://sleepsteward.mach73.eu/img/og-fr.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "fr", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Est-ce sans risque de garder un MacBook allumé capot fermé ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur un bureau, à l'air libre, oui : macOS fait de même en mode clamshell. Dans un sac, un Mac qui travaille peut chauffer. Sleep Steward le met en veille s'il chauffe beaucoup ou si la batterie est faible, et peut aussi exiger l'adaptateur secteur."}}, {"@type": "Question", "name": "L'écran intégré reste-t-il allumé ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Capot fermé, Sleep Steward éteint l'écran intégré. Les écrans externes suivent \"Écrans pendant le maintien en éveil\", dans l'onglet Maintenir en éveil des réglages."}}, {"@type": "Question", "name": "Cela fonctionne-t-il sans écran externe ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sur batterie aussi. Le service en arrière-plan de Sleep Steward utilise le même réglage système que pmset disablesleep, seulement pendant le maintien en éveil, et le rétablit ensuite ainsi qu'à la désinstallation de l'app."}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="Principale">
@@ -76,8 +76,8 @@ sudo pmset -a disablesleep 0</code></pre>
       <p>Choisissez <strong>Maintenir en éveil</strong> dans le menu de Sleep Steward : de 5 minutes à 8 heures, jusqu'à une heure précise ou jusqu'à ce que vous l'arrêtiez. Le Mac reste allumé capot fermé, sur batterie aussi, écran intégré éteint. Dans les réglages, des <strong>Règles</strong> peuvent le faire d'elles-mêmes, selon l'adaptateur secteur, un écran externe, l'heure et le jour de la semaine. Des protections y mettent fin si le Mac chauffe beaucoup ou si la batterie passe sous 20 % ; l'onglet <strong>Sécurité</strong> permet aussi d'exiger l'adaptateur secteur ou de fixer une durée maximale.</p>
       <figure class="shot shot-safety">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-fr-dark.png" width="640" height="627">
-    <img src="../../img/safety-fr-light.png" width="640" height="627" alt="Réglages de Sleep Steward, onglet Sécurité, &quot;Ces réglages s&#x27;appliquent capot fermé&quot; : &quot;Veille quand le Mac chauffe&quot; est activé, &quot;Veille quand la batterie passe sous&quot; est réglé sur 20 %, &quot;Hiberner quand la batterie est faible&quot; sur 10 %.">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-fr-dark.png?v=2916401515" width="640" height="627">
+    <img src="../../img/safety-fr-light.png?v=3988dfdfba" width="640" height="627" alt="Réglages de Sleep Steward, onglet Sécurité, &quot;Ces réglages s&#x27;appliquent capot fermé&quot; : &quot;Veille quand le Mac chauffe&quot; est activé, &quot;Veille quand la batterie passe sous&quot; est réglé sur 20 %, &quot;Hiberner quand la batterie est faible&quot; sur 10 %.">
   </picture>
   <figcaption>Onglet Sécurité : les protections qui s&#x27;appliquent capot fermé.</figcaption>
 </figure>

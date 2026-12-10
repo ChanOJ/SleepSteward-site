@@ -1,0 +1,23 @@
+name: Weekly smoke test
+
+# Weekly check that the public site answers: every page, its security headers, the folder
+# redirect and the 404 page (scripts/smoke_test.py). A failure sends GitHub's usual "workflow run
+# failed" notification.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # every Monday at 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/smoke_test.py
