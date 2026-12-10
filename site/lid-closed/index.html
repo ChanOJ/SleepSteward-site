@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward: awake while there&#x27;s work, asleep when it&#x27;s done.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../img/icon-256.png">
-  <link rel="stylesheet" href="../style.css">
-  <script src="../site.js"></script>
+  <link rel="icon" href="../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../style.css?v=734872d25c">
+  <script src="../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/lid-closed/#article", "headline": "How do I keep my MacBook awake with the lid closed?", "description": "How to keep a MacBook awake with the lid closed: clamshell mode, pmset disablesleep and its limits, or Stay Awake with safety guards for heat and battery.", "inLanguage": "en", "url": "https://sleepsteward.mach73.eu/lid-closed/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/lid-closed/", "image": "https://sleepsteward.mach73.eu/img/og-en.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "en", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Is it safe to keep a MacBook awake with the lid closed?", "acceptedAnswer": {"@type": "Answer", "text": "On a desk, with air around it, yes: macOS does the same in clamshell mode. In a bag, a busy Mac can get hot. Sleep Steward puts it to sleep if it gets very hot or the battery runs low, and can also require the power adapter."}}, {"@type": "Question", "name": "Does the built-in screen stay on?", "acceptedAnswer": {"@type": "Answer", "text": "No. With the lid closed, Sleep Steward turns the built-in screen off. External screens follow \"Screens while staying awake\", in the Stay Awake tab of the settings."}}, {"@type": "Question", "name": "Does it work without an external monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on battery too. Sleep Steward's background service uses the same system setting as pmset disablesleep, only while staying awake, and puts it back afterwards and when you uninstall the app."}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="Main">
@@ -76,8 +76,8 @@ sudo pmset -a disablesleep 0</code></pre>
       <p>Choose <strong>Stay Awake</strong> in the Sleep Steward menu: for 5 minutes to 8 hours, until a time of day or until you turn it off. The Mac stays awake with the lid closed, on battery too, with the built-in screen off. In the settings, <strong>Rules</strong> can do it on their own, according to the power adapter, an external screen, the time and the day of the week. Safety guards end it if the Mac gets very hot or the battery falls below 20 %; the <strong>Safety</strong> tab can also require the power adapter or set a longest time.</p>
       <figure class="shot shot-safety">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../img/safety-en-dark.png" width="640" height="627">
-    <img src="../img/safety-en-light.png" width="640" height="627" alt="Sleep Steward settings, Safety tab, &quot;These settings apply when the lid is closed&quot;: &quot;Sleep when the Mac gets hot&quot; is on, &quot;Sleep when the battery falls below&quot; is set to 20%, &quot;Hibernate when the battery is low&quot; to 10%.">
+    <source media="(prefers-color-scheme: dark)" srcset="../img/safety-en-dark.png?v=5aa64204bc" width="640" height="627">
+    <img src="../img/safety-en-light.png?v=f830e7ee61" width="640" height="627" alt="Sleep Steward settings, Safety tab, &quot;These settings apply when the lid is closed&quot;: &quot;Sleep when the Mac gets hot&quot; is on, &quot;Sleep when the battery falls below&quot; is set to 20%, &quot;Hibernate when the battery is low&quot; to 10%.">
   </picture>
   <figcaption>Safety tab: the guards that apply while the lid is closed.</figcaption>
 </figure>

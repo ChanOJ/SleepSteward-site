@@ -1,18 +1,22 @@
 // Draws the Open Graph image, site/img/og-<lang>.png (1200 × 630), from the app icon and the
 // `og.tagline` string. macOS only; run again after changing the icon or the tagline:
-//   swift site/src/og-image.swift        (English)
-//   swift site/src/og-image.swift fr
+//   swift src/og-image.swift        (English)
+//   swift src/og-image.swift fr
 import AppKit
 
 let language = CommandLine.arguments.dropFirst().first ?? "en"
 let source = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-let site = source.deletingLastPathComponent()
+let repository = source.deletingLastPathComponent()
+let site = repository.appendingPathComponent("site")
+// The app's icon, from its clone next to this repository (or SLEEPSTEWARD_APP), as checked out.
+let app = ProcessInfo.processInfo.environment["SLEEPSTEWARD_APP"].map { URL(fileURLWithPath: $0) }
+    ?? repository.deletingLastPathComponent().appendingPathComponent("SleepSteward")
+let iconFile = app.appendingPathComponent("Resources/AppIcon.icns")
 
 let stringsFile = source.appendingPathComponent("strings/\(language).json")
 let strings = try JSONSerialization.jsonObject(with: Data(contentsOf: stringsFile)) as! [String: String]
 let tagline = strings["og.tagline"]!
 
-let iconFile = site.deletingLastPathComponent().appendingPathComponent("Resources/AppIcon.icns")
 guard let icon = NSImage(contentsOf: iconFile) else { fatalError("cannot read \(iconFile.path)") }
 
 let size = NSSize(width: 1200, height: 630)

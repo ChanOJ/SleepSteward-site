@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward: awake while there&#x27;s work, asleep when it&#x27;s done.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../img/icon-256.png">
-  <link rel="stylesheet" href="../style.css">
-  <script src="../site.js"></script>
+  <link rel="icon" href="../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../style.css?v=734872d25c">
+  <script src="../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/hibernation/#article", "headline": "Why does my MacBook battery drain while sleeping?", "description": "Why a sleeping MacBook loses battery, why standbydelay has no effect on Apple silicon, the pmset command for hibernation, and hibernation after a delay you choose.", "inLanguage": "en", "url": "https://sleepsteward.mach73.eu/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-en.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "en", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "How long does waking from hibernation take?", "acceptedAnswer": {"@type": "Answer", "text": "A few seconds longer than waking from sleep, as the memory is read back from disk. Open the lid or press a key, as usual."}}, {"@type": "Question", "name": "Does standbydelay work on Apple silicon?", "acceptedAnswer": {"@type": "Answer", "text": "No. pmset accepts standbydelaylow and standbydelayhigh on a Mac with Apple silicon, but they never show in pmset -g and the Mac does not hibernate after the delay. Sleep Steward schedules the hibernation itself."}}, {"@type": "Question", "name": "What happens to external disks?", "acceptedAnswer": {"@type": "Answer", "text": "Hibernation cuts the power of the ports, so a disk still mounted is gone when the Mac wakes, and macOS says it was not ejected properly. Eject disks before you put the Mac away; Hibernate Now, in the Sleep Steward menu, ejects them first."}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="Main">
@@ -76,8 +76,8 @@ sudo pmset -a hibernatemode 3</code></pre>
       <p>In the Sleep Steward settings, <strong>General</strong> tab, <strong>Hibernate</strong> sets how long the Mac sleeps before it hibernates: from 5 minutes to 4 hours, immediately, or never. Short breaks stay quick to wake from, and a Mac put away for days keeps its charge. With <strong>Different settings on battery</strong>, battery power gets its own delay. In the <strong>Safety</strong> tab, <strong>Hibernate when the battery is low</strong> hibernates the Mac at once when the lid closes below the level you choose. Hibernation needs <strong>When I close the lid</strong> set to <strong>Sleep, even with a screen plugged in</strong>.</p>
       <figure class="shot shot-settings">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../img/settings-en-dark.png" width="640" height="719">
-    <img src="../img/settings-en-light.png" width="640" height="719" alt="Sleep Steward settings, General tab: &quot;Hibernate&quot; is set to 1 hour, below &quot;When I close the lid&quot;.">
+    <source media="(prefers-color-scheme: dark)" srcset="../img/settings-en-dark.png?v=8872efb5f2" width="640" height="719">
+    <img src="../img/settings-en-light.png?v=cf7b45ec66" width="640" height="719" alt="Sleep Steward settings, General tab: &quot;Hibernate&quot; is set to 1 hour, below &quot;When I close the lid&quot;.">
   </picture>
   <figcaption>General tab: hibernation after 1 hour asleep.</figcaption>
 </figure>

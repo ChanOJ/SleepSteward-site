@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward: wach, solange es Arbeit gibt, Ruhezustand, wenn sie erledigt ist.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../../img/icon-256.png">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../site.js"></script>
+  <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/de/lid-closed/#article", "headline": "Wie halte ich mein MacBook zugeklappt wach?", "description": "So hältst du ein MacBook zugeklappt wach: Clamshell-Modus, pmset disablesleep und seine Grenzen, oder Wach bleiben mit Schutzfunktionen für Hitze und Batterie.", "inLanguage": "de", "url": "https://sleepsteward.mach73.eu/de/lid-closed/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/de/lid-closed/", "image": "https://sleepsteward.mach73.eu/img/og-de.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "de", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Ist es sicher, ein MacBook zugeklappt wach zu halten?", "acceptedAnswer": {"@type": "Answer", "text": "Auf einem Schreibtisch, mit genug Luft drumherum, ja: macOS macht im Clamshell-Modus dasselbe. In einer Tasche kann ein ausgelasteter Mac heiß werden. Sleep Steward versetzt ihn in den Ruhezustand, wenn er sehr heiß wird oder der Batteriestand niedrig ist, und kann außerdem das Netzteil voraussetzen."}}, {"@type": "Question", "name": "Bleibt der integrierte Bildschirm an?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bei geschlossenem Deckel schaltet Sleep Steward den integrierten Bildschirm aus. Externe Bildschirme folgen \"Bildschirme beim Wachbleiben\" im Tab \"Wach bleiben\" der Einstellungen."}}, {"@type": "Question", "name": "Funktioniert das ohne externen Monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, auch im Batteriebetrieb. Der Hintergrunddienst von Sleep Steward nutzt dieselbe Systemeinstellung wie pmset disablesleep, nur während des Wachbleibens, und stellt sie danach und bei der Deinstallation der App wieder zurück."}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="Hauptnavigation">
@@ -76,8 +76,8 @@ sudo pmset -a disablesleep 0</code></pre>
       <p>Wähle im Sleep-Steward-Menü <strong>Wach bleiben</strong>: für 5 Minuten bis 8 Stunden, bis zu einer Uhrzeit oder bis du es ausschaltest. Der Mac bleibt bei geschlossenem Deckel wach, auch im Batteriebetrieb, mit ausgeschaltetem integriertem Bildschirm. In den Einstellungen können <strong>Regeln</strong> das von selbst tun, je nach Netzteil, externem Bildschirm, Uhrzeit und Wochentag. Schutzfunktionen beenden das Wachbleiben, wenn der Mac sehr heiß wird oder der Batteriestand unter 20 % fällt; im Tab <strong>Sicherheit</strong> kannst du außerdem das Netzteil voraussetzen oder eine längste Wachzeit festlegen.</p>
       <figure class="shot shot-safety">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-de-dark.png" width="640" height="627">
-    <img src="../../img/safety-de-light.png" width="640" height="627" alt="Sleep-Steward-Einstellungen, Tab &quot;Sicherheit&quot;, &quot;Diese Einstellungen gelten bei geschlossenem Deckel&quot;: &quot;Ruhezustand, wenn der Mac heiß wird&quot; ist an, &quot;Ruhezustand bei Batteriestand unter&quot; steht auf 20 %, &quot;Tiefschlaf bei niedrigem Batteriestand&quot; auf 10 %.">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-de-dark.png?v=be66dedddb" width="640" height="627">
+    <img src="../../img/safety-de-light.png?v=eec6cf62c6" width="640" height="627" alt="Sleep-Steward-Einstellungen, Tab &quot;Sicherheit&quot;, &quot;Diese Einstellungen gelten bei geschlossenem Deckel&quot;: &quot;Ruhezustand, wenn der Mac heiß wird&quot; ist an, &quot;Ruhezustand bei Batteriestand unter&quot; steht auf 20 %, &quot;Tiefschlaf bei niedrigem Batteriestand&quot; auf 10 %.">
   </picture>
   <figcaption>Tab &quot;Sicherheit&quot;: die Schutzfunktionen bei geschlossenem Deckel.</figcaption>
 </figure>

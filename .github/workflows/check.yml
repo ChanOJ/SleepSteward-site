@@ -1,0 +1,45 @@
+name: Check
+
+# site/ must be what src/build.py writes from src/ and the app's latest final release: pull
+# requests and main. A new release of the app changes the version in the pages: when this fails
+# after one, run the build and commit site/.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The app, with its tags: src/build.py reads its latest final release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ChanOJ/SleepSteward
+          path: app
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Generate the pages
+        env:
+          SLEEPSTEWARD_APP: app
+        run: python3 src/build.py
+
+      - name: site/ matches the sources
+        run: |
+          if [ -n "$(git status --porcelain -- site)" ]; then
+            git status --short -- site
+            echo "::error::site/ differs from what src/build.py writes: run python3 src/build.py and commit site/"
+            exit 1
+          fi

@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward : allumé tant qu&#x27;il y a du travail, en veille quand c&#x27;est terminé.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../../img/icon-256.png">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../site.js"></script>
+  <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/fr/hibernation/#article", "headline": "Pourquoi la batterie de mon MacBook se vide-t-elle en veille ?", "description": "Pourquoi un MacBook en veille perd de la batterie, pourquoi standbydelay est sans effet sur puce Apple, la commande pmset d'hibernation, et l'hibernation différée.", "inLanguage": "fr", "url": "https://sleepsteward.mach73.eu/fr/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/fr/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-fr.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "fr", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Combien de temps prend le réveil après une hibernation ?", "acceptedAnswer": {"@type": "Answer", "text": "Quelques secondes de plus qu'après une veille, le temps de relire la mémoire depuis le disque. Ouvrez le capot ou appuyez sur une touche, comme d'habitude."}}, {"@type": "Question", "name": "standbydelay fonctionne-t-il sur puce Apple ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. pmset accepte standbydelaylow et standbydelayhigh sur un Mac avec puce Apple, mais ils n'apparaissent jamais dans pmset -g et le Mac ne passe pas en hibernation après le délai. Sleep Steward programme lui-même l'hibernation."}}, {"@type": "Question", "name": "Que deviennent les disques externes ?", "acceptedAnswer": {"@type": "Answer", "text": "L'hibernation coupe l'alimentation des ports : un disque encore monté a disparu au réveil, et macOS signale qu'il n'a pas été éjecté correctement. Éjectez les disques avant de ranger le Mac ; \"Mettre en hibernation\", dans le menu de Sleep Steward, les éjecte d'abord."}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="Principale">
@@ -76,8 +76,8 @@ sudo pmset -a hibernatemode 3</code></pre>
       <p>Dans les réglages de Sleep Steward, onglet <strong>Général</strong>, <strong>Hibernation</strong> règle combien de temps le Mac reste en veille avant de passer en hibernation : de 5 minutes à 4 heures, tout de suite, ou jamais. Les courtes pauses gardent un réveil rapide, et un Mac rangé plusieurs jours garde sa charge. Avec <strong>Réglages différents sur batterie</strong>, la batterie a son propre délai. Dans l'onglet <strong>Sécurité</strong>, <strong>Hiberner quand la batterie est faible</strong> fait passer le Mac en hibernation dès la fermeture du capot sous le niveau de votre choix. L'hibernation demande que <strong>À la fermeture du capot</strong> soit réglé sur <strong>Mise en veille, même avec un écran branché</strong>.</p>
       <figure class="shot shot-settings">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-fr-dark.png" width="640" height="752">
-    <img src="../../img/settings-fr-light.png" width="640" height="752" alt="Réglages de Sleep Steward, onglet Général : &quot;Hibernation&quot; est réglé sur 1 heure, sous &quot;À la fermeture du capot&quot;.">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-fr-dark.png?v=7e8e761b45" width="640" height="752">
+    <img src="../../img/settings-fr-light.png?v=37ecfc539b" width="640" height="752" alt="Réglages de Sleep Steward, onglet Général : &quot;Hibernation&quot; est réglé sur 1 heure, sous &quot;À la fermeture du capot&quot;.">
   </picture>
   <figcaption>Onglet Général : hibernation après 1 heure de veille.</figcaption>
 </figure>

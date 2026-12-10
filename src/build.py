@@ -3,16 +3,24 @@
 
 Standard library only. Run from anywhere:
 
-    python3 site/src/build.py
+    python3 src/build.py
 
-Reads site/src/{template,help,privacy,guide,404}.html and site/src/strings/<lang>.json, writes
+Reads src/{template,help,privacy,guide,404}.html and src/strings/<lang>.json, writes
 site/index.html, site/<lang>/index.html, the help and privacy pages of each language (help/,
 privacy/), the guides of each language (one folder per entry of GUIDES), site/404.html,
-site/sitemap.xml and site/robots.txt, and extracts the icons of site/img/ from
-Resources/AppIcon.icns. See site/src/README.md.
+site/sitemap.xml and site/robots.txt, and extracts the icons of site/img/ from the app's
+Resources/AppIcon.icns. See README.md.
+
+What comes from the app (its About taglines and their translations, its icon, its version) is
+read from a clone of ChanOJ/SleepSteward at its latest final release tag (git show, whatever
+branch the clone is on): ../SleepSteward next to this repository, or the folder named by the
+environment variable SLEEPSTEWARD_APP. SLEEPSTEWARD_REF reads another commit instead (a preview
+of a change not released yet; never for a deployment).
 """
 
+import hashlib
 import html
+import os
 import json
 import re
 import struct
@@ -21,11 +29,23 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
-SITE = SRC.parent
-ICNS = SITE.parent / "Resources" / "AppIcon.icns"
-APP_SOURCES = SITE.parent / "Sources" / "SleepSteward"
+SITE = SRC.parent / "site"
+# A clone of ChanOJ/SleepSteward with its tags (see the docstring).
+def default_app():
+    """../SleepSteward next to the main checkout of this repository (also from a git worktree)."""
+    try:
+        common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                cwd=SRC, capture_output=True, text=True, check=True).stdout.strip()
+        return Path(common).parent.parent / "SleepSteward"
+    except (OSError, subprocess.CalledProcessError):
+        return SRC.parent.parent / "SleepSteward"
+
+
+APP = Path(os.environ.get("SLEEPSTEWARD_APP") or default_app())
+ICNS = "Resources/AppIcon.icns"
+APP_SOURCES = "Sources/SleepSteward"
 # The tagline of the app's About tab: one for Sleep Steward, one for ClamStop Lite.
-ABOUT_VIEW = APP_SOURCES / "WelcomeView.swift"
+ABOUT_VIEW = f"{APP_SOURCES}/WelcomeView.swift"
 ABOUT_TAGLINES = re.compile(
     r'Text\(Edition\.current\.hasBackgroundService\s*\?\s*"([^"\\]+)"\s*:\s*"([^"\\]+)"\)')
 
@@ -36,11 +56,11 @@ DEFAULT_LANG = "en"
 # Stripe Payment Link, same as Links.donation in the app and the link in README.md.
 DONATION_URL = "https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"
 # ClamStop Lite on the Mac App Store. Placeholder (the store's home) until it is on sale: put the
-# product page here then, build, and run the Pages workflow.
+# product page here then, build, and run the Deploy workflow.
 APP_STORE_URL = "https://apps.apple.com/"
 # The home page leaves out ClamStop Lite (template parts between <!-- lite --> and <!-- /lite -->)
 # until it is on sale (owner's request, 2026-12-09); its help and privacy pages stay online, as
-# the App Store listing links to them. Set to True with APP_STORE_URL, build, and run Pages.
+# the App Store listing links to them. Set to True with APP_STORE_URL, build, and run Deploy.
 LITE_ON_SALE = False
 LITE_PART = re.compile(r"<!-- lite -->.*?<!-- /lite -->\n?", re.S)
 # Contact of the help and privacy pages, same as Links.reportEmail in the app. Never written as
@@ -51,8 +71,8 @@ PUBLISHER_URL = "https://www.mach73.eu/"
 AUTHOR_ID = "https://www.mach73.eu/#charles"
 # Other pages about the app, for search engines and AI assistants (schema.org sameAs).
 SAME_AS = (REPO_URL, "https://github.com/ChanOJ/homebrew-tap")
-# IndexNow (Bing, Yandex, Seznam...): the Pages workflow sends the sitemap's addresses after each
-# deployment, and the engines check that this key is served at the root, in <key>.txt. Public by
+# IndexNow (Bing, Yandex, Seznam...): the Deploy workflow sends the addresses of the changed pages
+# after each deployment, and the engines check that this key is served at the root, in <key>.txt. Public by
 # design: anyone may read it, it only proves that the site asked.
 INDEXNOW_KEY = "29aaca1703d45e53552c891ca0976768"
 # Features of the home page, in its order, for the app's schema.org featureList.
@@ -89,14 +109,44 @@ EXTERNAL_LINK = re.compile(rf'<a\b(?=[^>]*\shref="https?://(?!{re.escape(BASE_UR
 STRAIGHT_APOSTROPHES = str.maketrans({"\u2018": "'", "\u2019": "'"})
 PLACEHOLDER = re.compile(r"\{\{\s*([\w.@-]+)\s*\}\}")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+# A link to a style sheet, script or image of the site (see versioned_assets).
+ASSET_LINK = re.compile(r'\b(src|href|srcset)="([^"#:?]+\.(?:css|js|png|ico))"')
 
 
 def fail(message):
     sys.exit(f"build.py: {message}")
 
 
+def git(*args):
+    try:
+        return subprocess.run(["git", "-C", str(APP), *args], capture_output=True, check=True).stdout
+    except FileNotFoundError:
+        fail("git is not installed")
+    except subprocess.CalledProcessError as error:
+        fail(f"git {' '.join(args)} in {APP}: {error.stderr.decode(errors='replace').strip()}")
+
+
+def released_version():
+    """The latest final release (tag vX.Y.Z, not a release candidate): the site describes it."""
+    if not (APP / ".git").exists():
+        fail(f"{APP} is not a clone of ChanOJ/SleepSteward: clone it there or set SLEEPSTEWARD_APP")
+    tags = git("tag", "--list", "v*").decode().split()
+    versions = [tuple(map(int, m.groups())) for t in tags if (m := FINAL_TAG.fullmatch(t))]
+    if not versions:
+        fail(f"{APP} has no final release tag (vX.Y.Z): fetch the tags")
+    return ".".join(map(str, max(versions)))
+
+
+APP_REF = None  # set by main()
+
+
+def app_file(path):
+    """A file of the app at APP_REF."""
+    return git("show", f"{APP_REF}:{path}")
+
+
 def extract_icons():
-    data = ICNS.read_bytes()
+    data = app_file(ICNS)
     if data[:4] != b"icns":
         fail(f"{ICNS} is not an icns file")
     entries, offset = {}, 8
@@ -117,14 +167,14 @@ def extract_icons():
 def about_taglines(lang):
     """The page strings taken from the app, so that both always say the same: the lead of the home
     page (Sleep Steward) and the introduction of the help page (ClamStop Lite)."""
-    found = ABOUT_TAGLINES.findall(ABOUT_VIEW.read_text(encoding="utf-8"))
+    found = ABOUT_TAGLINES.findall(app_file(ABOUT_VIEW).decode())
     if len(found) != 1:
         fail(f"the About taglines were not found in {ABOUT_VIEW}: update ABOUT_TAGLINES")
     taglines = found[0]
     if lang != DEFAULT_LANG:
-        table = APP_SOURCES / "Localization" / f"{lang}.lproj" / "Localizable.strings"
+        table = f"{APP_SOURCES}/Localization/{lang}.lproj/Localizable.strings"
         translations = dict(re.findall(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";',
-                                       table.read_text(encoding="utf-8"), re.MULTILINE))
+                                       app_file(table).decode(), re.MULTILINE))
         missing = [text for text in taglines if text not in translations]
         if missing:
             fail(f"{table} has no translation of: {missing[0]}")
@@ -247,18 +297,6 @@ def json_ld(data):
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def released_version():
-    """The latest final release (tag vX.Y.Z, not a release candidate), or None without tags (a
-    shallow clone): the site is published after each final release (release.yml)."""
-    try:
-        tags = subprocess.run(["git", "tag", "--list", "v*"], cwd=SITE.parent, capture_output=True,
-                              text=True, check=True).stdout.split()
-    except (OSError, subprocess.CalledProcessError):
-        return None
-    versions = [tuple(map(int, m.groups())) for t in tags if (m := FINAL_TAG.fullmatch(t))]
-    return ".".join(map(str, max(versions))) if versions else None
-
-
 def structured_data(strings, lang, variables, screenshot_path, faq, version):
     """The app and its questions described for search engines and AI assistants (schema.org),
     on the home pages. No rating: there is none to report."""
@@ -377,9 +415,26 @@ def check_markup(page, folder):
         fail(f"markup inside an attribute in a page of {folder}: {page[broken.start():][:80]}")
 
 
+def local_path(target, folder):
+    return SITE / target[len(BASE_PATH):] if target.startswith(BASE_PATH) else folder / target
+
+
+def versioned_assets(page, folder):
+    """Adds ?v=<hash of the file> to the address of each style sheet, script and image: browsers
+    keep those a year (cache rules in infra/main.tf), and a changed file gets a new address.
+    Pages themselves are kept 10 minutes."""
+    def versioned(match):
+        path = local_path(match[2], folder)
+        if not path.is_file():
+            return match[0]  # check_local_files reports it
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+        return f'{match[1]}="{match[2]}?v={digest}"'
+    return ASSET_LINK.sub(versioned, page)
+
+
 def check_local_files(page, folder):
-    for target in re.findall(r'(?:src|href|srcset)="([^"#:]+)"', page):
-        path = SITE / target[len(BASE_PATH):] if target.startswith(BASE_PATH) else folder / target
+    for target in re.findall(r'(?:src|href|srcset)="([^"#:?]+)(?:\?[^"]*)?"', page):
+        path = local_path(target, folder)
         if path.is_dir():
             path /= "index.html"
         if not path.is_file():
@@ -433,6 +488,10 @@ def sitemap(languages):
 
 
 def main():
+    global APP_REF
+    version = released_version()
+    APP_REF = os.environ.get("SLEEPSTEWARD_REF") or f"v{version}"
+    print(f"App: {APP} at {APP_REF}")
     languages = {
         path.stem: json.loads(path.read_text(encoding="utf-8"))
         for path in sorted((SRC / "strings").glob("*.json"))
@@ -456,7 +515,6 @@ def main():
     subpages = {name: (SRC / f"{name}.html").read_text(encoding="utf-8") for name in SUBPAGES}
     guide_template = (SRC / "guide.html").read_text(encoding="utf-8")
 
-    version = released_version()
     written = []
     for lang, strings in languages.items():
         for name in GUIDES:
@@ -510,7 +568,7 @@ def main():
         page = render(template, strings, variables, used)
         page = LITE_PART.sub("", page) if not LITE_ON_SALE else page.replace("<!-- lite -->", "").replace("<!-- /lite -->", "")
         pages = {"index.html": page}
-        # GitHub Pages serves a single 404.html, from the root of the site.
+        # The storage zone serves a single 404.html, from the root of the site (infra/main.tf).
         error_page = render(not_found, strings, variables, used)
         if lang == DEFAULT_LANG:
             pages["404.html"] = error_page
@@ -548,16 +606,16 @@ def main():
         folder = SITE / page_path(lang)
         folder.mkdir(exist_ok=True)
         for name, content in pages.items():
-            content = open_external_links_apart(content)
+            content = versioned_assets(open_external_links_apart(content), folder)
             written.append((content, folder))
             (folder / name).write_text(content, encoding="utf-8")
         for name, content in sub_rendered.items():
-            content = open_external_links_apart(content)
             subfolder = folder / name
+            content = versioned_assets(open_external_links_apart(content), subfolder)
             subfolder.mkdir(exist_ok=True)
             written.append((content, subfolder))
             (subfolder / "index.html").write_text(content, encoding="utf-8")
-        print(f"{lang}: {(folder / 'index.html').relative_to(SITE.parent)}")
+        print(f"{lang}: {(folder / 'index.html').relative_to(SRC.parent)}")
 
     (SITE / "sitemap.xml").write_text(sitemap(languages), encoding="utf-8")
     (SITE / "llms.txt").write_text(llms, encoding="utf-8")

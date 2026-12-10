@@ -122,7 +122,7 @@
   "faq.service.stuck_html": "Si el interruptor está activado y Sleep Steward sigue esperando, haz clic en <strong>Reinstalar el servicio</strong> en la pestaña <strong>Diagnóstico</strong> de los ajustes y activa el interruptor una vez si macOS lo pide.",
   "faq.privacy.q": "¿Recopila datos Sleep Steward?",
   "faq.privacy.app": "No. La app no tiene cuentas ni análisis de uso. Por sí sola solo se conecta a GitHub, una vez a la semana, para buscar actualizaciones (puedes desactivarlo), y no envía nada sobre tu Mac. Un informe de problema solo sale de tu Mac si lo envías tú.",
-  "faq.privacy.site": "Este sitio no usa cookies ni carga nada de terceros. Su único script guarda en tu navegador (almacenamiento local) el idioma que elijas y muestra la dirección de contacto. Está alojado en GitHub Pages, y GitHub registra las direcciones IP de las visitas por seguridad.",
+  "faq.privacy.site": "Este sitio no usa cookies ni carga nada de terceros. Su único script guarda en tu navegador (almacenamiento local) el idioma que elijas y muestra la dirección de contacto. Está alojado en bunny.net, una empresa de la Unión Europea: sus registros de acceso no guardan ninguna dirección IP y se borran a los 3 días.",
   "faq.report.q": "¿Cómo informo de un problema?",
   "faq.report.a_html": "La pestaña <strong>Diagnóstico</strong> comprueba qué podría impedir que Sleep Steward funcione e indica qué hacer. Para informar de un problema, usa allí <strong>Informar en GitHub…</strong> o <strong>Informar por correo…</strong>: lees el informe antes de enviarlo.",
   "faq.source.q": "¿Es de código abierto?",
@@ -256,7 +256,7 @@
 
   "privacy.meta.title": "Política de privacidad de ClamStop Lite",
   "privacy.meta.description": "ClamStop Lite no recopila datos: lo que se queda en tu Mac, informes de problemas y contacto.",
-  "privacy.updated": "Última actualización: 30 de noviembre de 2026.",
+  "privacy.updated": "Última actualización: 10 de diciembre de 2026.",
   "privacy.summary": "ClamStop Lite no recopila ningún dato. No tiene cuentas, análisis de uso, publicidad ni rastreo, y no se conecta a la red.",
   "privacy.device.title": "Lo que se queda en tu Mac",
   "privacy.device.text": "Para funcionar, ClamStop Lite lee el estado de la tapa, la fuente de energía y la batería, las pantallas externas, el nivel de calor y las apps que mantienen activo el Mac. Sus ajustes, su estado y el registro de reposo (30 días) se quedan en tu Mac. Nada de esto se envía a nadie.",

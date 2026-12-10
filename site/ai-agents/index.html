@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward: awake while there&#x27;s work, asleep when it&#x27;s done.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../img/icon-256.png">
-  <link rel="stylesheet" href="../style.css">
-  <script src="../site.js"></script>
+  <link rel="icon" href="../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../style.css?v=734872d25c">
+  <script src="../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/ai-agents/#article", "headline": "How do I keep my Mac awake while an AI agent works?", "description": "Keep a Mac awake while an AI coding agent works, even with the lid closed: caffeinate and its limits, or hooks that let the Mac sleep once the agent is done.", "inLanguage": "en", "url": "https://sleepsteward.mach73.eu/ai-agents/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/ai-agents/", "image": "https://sleepsteward.mach73.eu/img/og-en.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "en", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Which AI agents are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe and Kiro CLI have a hook. Other apps and commands can be added in the Stay Awake tab: the Mac then stays awake while they work."}}, {"@type": "Question", "name": "Can I close the lid while the agent works?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With the lid closed, the Mac stays awake until the task ends, then goes to sleep. Safety guards end it earlier if the Mac gets very hot or the battery runs low."}}, {"@type": "Question", "name": "Does Sleep Steward see what the agent does?", "acceptedAnswer": {"@type": "Answer", "text": "No. The hook only tells Sleep Steward when an agent starts and stops working, and Sleep Steward sends nothing about it anywhere."}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="Main">
@@ -75,8 +75,8 @@
       <p>In the Sleep Steward settings, <strong>Stay Awake</strong> tab, turn on <strong>Stay awake while AI agents work</strong>. Sleep Steward adds a small hook to each agent's settings, so that the agent tells it when it starts and stops working. The Mac stays awake while one of them works, even with the lid closed, and can sleep about 90 seconds after they are all done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe and Kiro CLI; chosen apps and commands can keep the Mac awake the same way.</p>
       <figure class="shot shot-stay-awake">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../img/stay-awake-en-dark.png" width="640" height="555">
-    <img src="../img/stay-awake-en-light.png" width="640" height="555" alt="Sleep Steward settings, Stay Awake tab: &quot;Stay awake while AI agents work&quot; is on, and chosen apps such as HandBrake and ffmpeg keep the Mac awake while they work.">
+    <source media="(prefers-color-scheme: dark)" srcset="../img/stay-awake-en-dark.png?v=fe66808268" width="640" height="555">
+    <img src="../img/stay-awake-en-light.png?v=86ce4e2373" width="640" height="555" alt="Sleep Steward settings, Stay Awake tab: &quot;Stay awake while AI agents work&quot; is on, and chosen apps such as HandBrake and ffmpeg keep the Mac awake while they work.">
   </picture>
   <figcaption>Stay Awake tab: AI agents, then chosen apps and commands.</figcaption>
 </figure>

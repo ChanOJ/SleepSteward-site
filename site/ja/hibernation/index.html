@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward: 作業中はスリープせず、終わったらスリープ。">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../../img/icon-256.png">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../site.js"></script>
+  <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/ja/hibernation/#article", "headline": "スリープ中にMacBookのバッテリーが減るのはなぜですか？", "description": "スリープ中にMacBookのバッテリーが減る理由、Appleシリコンでstandbydelayが効かない理由、ハイバネーション（休止状態）のpmsetコマンド、選んだ時間後のハイバネーション。", "inLanguage": "ja", "url": "https://sleepsteward.mach73.eu/ja/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/ja/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-ja.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "ja", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "ハイバネーションからの復帰にはどれくらいかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ディスクからメモリを読み戻すため、スリープからの復帰より数秒長くかかります。いつもどおり、ふたを開けるかキーを押します。"}}, {"@type": "Question", "name": "Appleシリコンでstandbydelayは効きますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。AppleシリコンのMacでもpmsetはstandbydelaylowとstandbydelayhighを受け付けますが、pmset -gには表示されず、Macはその時間が過ぎてもハイバネーションしません。Sleep Stewardは、ハイバネーションを自分でスケジュールします。"}}, {"@type": "Question", "name": "外部ディスクはどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ハイバネーション中はポートへの給電が止まるため、マウントしたままのディスクはMacの復帰時に外れており、macOSは正しく取り出されなかったと表示します。Macをしまう前にディスクを取り出してください。Sleep Stewardのメニューの\"今すぐハイバネーション\"は、先にディスクを取り出します。"}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="メイン">
@@ -76,8 +76,8 @@ sudo pmset -a hibernatemode 3</code></pre>
       <p>Sleep Stewardの設定の<strong>一般</strong>タブにある<strong>ハイバネーション</strong>で、Macがスリープしてからハイバネーションするまでの時間を設定します（5分〜4時間、すぐ、またはしない）。短い休憩ならすぐに復帰でき、何日もしまっておいたMacもバッテリーが残ります。<strong>バッテリー使用時は別の設定にする</strong>を使うと、バッテリー使用時に別の時間を設定できます。<strong>安全</strong>タブの<strong>バッテリー残量が少ないときはハイバネーション</strong>は、選んだ残量を下回った状態でふたを閉じると、すぐにMacをハイバネーションさせます。ハイバネーションには、<strong>ふたを閉じたら</strong>を<strong>ディスプレイを接続していてもスリープ</strong>に設定する必要があります。</p>
       <figure class="shot shot-settings">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-ja-dark.png" width="640" height="719">
-    <img src="../../img/settings-ja-light.png" width="640" height="719" alt="Sleep Stewardの設定の&quot;一般&quot;タブ。&quot;ふたを閉じたら&quot;の下で、&quot;ハイバネーション&quot;が1時間に設定されています。">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-ja-dark.png?v=56d91fc7e8" width="640" height="719">
+    <img src="../../img/settings-ja-light.png?v=4ec65f8a26" width="640" height="719" alt="Sleep Stewardの設定の&quot;一般&quot;タブ。&quot;ふたを閉じたら&quot;の下で、&quot;ハイバネーション&quot;が1時間に設定されています。">
   </picture>
   <figcaption>&quot;一般&quot;タブ：1時間スリープしたらハイバネーション。</figcaption>
 </figure>

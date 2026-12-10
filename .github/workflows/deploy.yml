@@ -1,0 +1,95 @@
+name: Deploy
+
+# The site follows the app's releases: ChanOJ/SleepSteward's release.yml runs this workflow after
+# publishing a final version, so that the pages never describe an app that cannot be downloaded
+# yet. "Run workflow" on main publishes at any other time (a fix to the site). Merging alone
+# publishes nothing.
+#
+# Builds the pages from src/ and the app's latest final release, syncs them to the bunny.net
+# storage zone, purges the CDN, checks the public site, then tells IndexNow which pages changed.
+# Repository secret: BUNNY_API_KEY (bunny.net account API key).
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (show the plan without changing anything)"
+        type: boolean
+        default: false
+      allow_mass_delete:
+        description: "Allow deleting more than 25 % of the remote files"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to bunny.net
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      MASS_DELETE: ${{ inputs.allow_mass_delete }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ChanOJ/SleepSteward
+          path: app
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      # Built again: a new release of the app changes its version in the pages.
+      - name: Generate the pages
+        env:
+          SLEEPSTEWARD_APP: app
+        run: |
+          python3 src/build.py
+          if [ -n "$(git status --porcelain -- site)" ]; then
+            echo "::notice::The pages differ from site/ on main (a new release of the app): rebuild and commit site/."
+          fi
+
+      - name: Sync to the storage zone and purge the cache
+        id: sync
+        run: |
+          args=(--changed-pages "$RUNNER_TEMP/changed.txt")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ "$MASS_DELETE" = "true" ]; then args+=(--allow-mass-delete); fi
+          python3 scripts/deploy.py "${args[@]}"
+
+      - name: Smoke test
+        if: env.DRY_RUN != 'true' && steps.sync.outputs.skipped != 'true'
+        run: python3 scripts/smoke_test.py --content
+
+      # Tells Bing and the other IndexNow engines which pages to read again (they feed ChatGPT
+      # and Copilot search): the pages uploaded by this deployment only. A failure here only
+      # warns: the site is already online.
+      - name: Notify IndexNow
+        if: env.DRY_RUN != 'true' && steps.sync.outputs.skipped != 'true'
+        run: |
+          site=https://$(jq -r .hostname site.json)
+          key=$(grep -oE '^INDEXNOW_KEY = "[0-9a-f]{32}"' src/build.py | cut -d'"' -f2)
+          urls=$(grep . "$RUNNER_TEMP/changed.txt" || true)
+          [ -n "$urls" ] || { echo "IndexNow: no page changed, nothing sent"; exit 0; }
+          echo "Changed pages:"; echo "$urls"
+          if [ "$(curl -fsS --retry 3 "$site/$key.txt" 2>/dev/null)" != "$key" ]; then
+            echo "::warning::IndexNow key file not served: nothing sent"; exit 0
+          fi
+          body=$(jq -n --arg key "$key" --arg host "${site#https://}" --arg list "$urls" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($list | split("\n"))}')
+          status=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$body" https://api.indexnow.org/indexnow || true)
+          echo "IndexNow: HTTP $status for $(wc -l <<<"$urls") addresses"
+          case "$status" in 200|202) ;; *) echo "::warning::IndexNow answered HTTP $status" ;; esac

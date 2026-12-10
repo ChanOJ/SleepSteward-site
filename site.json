@@ -1,0 +1,8 @@
+{
+  "repo": "SleepSteward-site",
+  "storage_zone": "sleepsteward",
+  "pullzone": "sleepsteward",
+  "hostname": "sleepsteward.mach73.eu",
+  "attach_hostname": false,
+  "not_found_page": "/404.html"
+}

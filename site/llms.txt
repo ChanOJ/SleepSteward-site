@@ -66,7 +66,7 @@ Putting the Mac into hibernation, or keeping it awake with the lid closed, requi
 
 ### Does Sleep Steward collect any data?
 
-No. The app has no account and no analytics. By itself it only connects to GitHub, once a week, to check for updates (you can turn this off), and sends nothing about your Mac. A problem report leaves your Mac only if you send it yourself. This website sets no cookies and loads nothing from third parties. Its only script keeps the language you choose in your browser (local storage), and displays the contact address. It is hosted on GitHub Pages, and GitHub logs the IP addresses of visitors for security purposes.
+No. The app has no account and no analytics. By itself it only connects to GitHub, once a week, to check for updates (you can turn this off), and sends nothing about your Mac. A problem report leaves your Mac only if you send it yourself. This website sets no cookies and loads nothing from third parties. Its only script keeps the language you choose in your browser (local storage), and displays the contact address. It is hosted by bunny.net, a company in the European Union: its access logs keep no IP address and are deleted after 3 days.
 
 ### How do I report a problem?
 

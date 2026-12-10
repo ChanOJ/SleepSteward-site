@@ -30,11 +30,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Sleep Steward: activo mientras haya trabajo, en reposo cuando termine.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png">
-  <link rel="apple-touch-icon" href="../../img/icon-256.png">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../site.js"></script>
+  <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
+  <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
+  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/es/lid-closed/#article", "headline": "¿Cómo mantengo mi MacBook activo con la tapa cerrada?", "description": "Cómo mantener un MacBook encendido y activo con la tapa cerrada: modo clamshell, pmset disablesleep y sus límites, o Mantener activo con protecciones de calor y batería.", "inLanguage": "es", "url": "https://sleepsteward.mach73.eu/es/lid-closed/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/es/lid-closed/", "image": "https://sleepsteward.mach73.eu/img/og-es.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "es", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "¿Es seguro mantener un MacBook activo con la tapa cerrada?", "acceptedAnswer": {"@type": "Answer", "text": "Sobre una mesa, con aire alrededor, sí: macOS hace lo mismo en modo clamshell. En una mochila, un Mac con mucho trabajo puede calentarse. Sleep Steward lo pone en reposo si se calienta mucho o si queda poca batería, y también puede exigir el adaptador de corriente."}}, {"@type": "Question", "name": "¿Se queda encendida la pantalla integrada?", "acceptedAnswer": {"@type": "Answer", "text": "No. Con la tapa cerrada, Sleep Steward apaga la pantalla integrada. Las pantallas externas siguen el ajuste \"Pantallas mientras se mantiene activo\", en la pestaña Mantener activo de los ajustes."}}, {"@type": "Question", "name": "¿Funciona sin monitor externo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, también con batería. El servicio en segundo plano de Sleep Steward usa el mismo ajuste del sistema que pmset disablesleep, solo mientras se mantiene activo, y lo restablece después y cuando desinstalas la app."}}]}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../">
-        <img src="../../img/icon-64.png" width="32" height="32" alt="">
+        <img src="../../img/icon-64.png?v=9ffb3d5fc0" width="32" height="32" alt="">
         <span>Sleep Steward</span>
       </a>
       <nav class="nav" aria-label="Principal">
@@ -76,8 +76,8 @@ sudo pmset -a disablesleep 0</code></pre>
       <p>Elige <strong>Mantener activo</strong> en el menú de Sleep Steward: de 5 minutos a 8 horas, hasta una hora concreta o hasta que lo desactives. El Mac sigue activo con la tapa cerrada, también con batería, con la pantalla integrada apagada. En los ajustes, las <strong>Reglas</strong> pueden hacerlo por sí solas, según el adaptador de corriente, una pantalla externa, la hora y el día de la semana. Las protecciones lo detienen si el Mac se calienta mucho o si la batería baja del 20 %; la pestaña <strong>Seguridad</strong> también puede exigir el adaptador de corriente o fijar un tiempo máximo.</p>
       <figure class="shot shot-safety">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-es-dark.png" width="640" height="627">
-    <img src="../../img/safety-es-light.png" width="640" height="627" alt="Ajustes de Sleep Steward, pestaña Seguridad, &quot;Estos ajustes se aplican con la tapa cerrada&quot;: &quot;Reposo si el Mac se calienta&quot; está activado, &quot;Reposo cuando la batería baje de&quot; en 20 % y &quot;Hibernar con poca batería&quot; en 10 %.">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/safety-es-dark.png?v=7fce8290bb" width="640" height="627">
+    <img src="../../img/safety-es-light.png?v=c8e7de1a40" width="640" height="627" alt="Ajustes de Sleep Steward, pestaña Seguridad, &quot;Estos ajustes se aplican con la tapa cerrada&quot;: &quot;Reposo si el Mac se calienta&quot; está activado, &quot;Reposo cuando la batería baje de&quot; en 20 % y &quot;Hibernar con poca batería&quot; en 10 %.">
   </picture>
   <figcaption>Pestaña Seguridad: las protecciones que se aplican con la tapa cerrada.</figcaption>
 </figure>
