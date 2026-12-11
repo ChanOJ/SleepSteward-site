@@ -18,6 +18,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 WIDTH=880                 # canvas, in pixels (shown at half size, like the screenshots)
+RADIUS=22                 # corner radius of the settings window: about 32 px at 2x, measured on a real macOS 27 capture, scaled to WIDTH
 HOLD_MS=4000              # menu, then settings
 FADE_MS=150               # one half-and-half frame between them
 WORK=$(mktemp -d)
@@ -37,7 +38,9 @@ for lang in "$@"; do
         python3 -I scripts/menu-cutout.py "$capture" "$menu"
         settings=site/img/settings-$lang-$appearance.png
         [ -f "$settings" ] || { echo "$settings is missing: run scripts/screenshots.sh of ChanOJ/SleepSteward" >&2; exit 1; }
-        png -i "$settings" -vf "scale=$WIDTH:-1:flags=lanczos,format=rgba" "$WORK/settings.png"
+        # The snapshot has square corners: round them like a macOS window.
+        round="geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(gt(abs(W/2-X),W/2-$RADIUS)*gt(abs(H/2-Y),H/2-$RADIUS),clip(255*($RADIUS+0.5-hypot($RADIUS-(W/2-abs(W/2-X)),$RADIUS-(H/2-abs(H/2-Y)))),0,255),255)'"
+        png -i "$settings" -vf "scale=$WIDTH:-1:flags=lanczos,format=rgba,$round" "$WORK/settings.png"
         size=$(ffprobe -v error -show_entries stream=width,height -of csv=p=0:s=x "$WORK/settings.png")
         # The menu bar and menu, scaled down to the width of the settings if wider, centered on a
         # transparent canvas of the settings' size.
