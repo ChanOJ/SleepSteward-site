@@ -2,7 +2,7 @@
 
 > Free, open source Mac menu bar app: your MacBook stays awake while work runs, can sleep when you close the lid, and hibernate to spare the battery.
 
-Sleep Steward: keep your MacBook awake, or asleep when the lid closes. Free and open source (MIT), for macOS 14 or later, by MACH 73. Formerly named ClamStop. Current version: 2.0.0.
+Sleep Steward: keep your MacBook awake, or asleep when the lid closes. Free and open source (MIT), for macOS 14 or later, by MACH 73. Formerly named ClamStop. Current version: 2.0.1.
 
 ## Pages
 
