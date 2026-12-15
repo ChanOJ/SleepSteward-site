@@ -24,7 +24,7 @@
   "hero.download": "Download Sleep Steward",
   "hero.download.short": "Download",
   "hero.source": "View the source",
-  "hero.requirements": "macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT)",
+  "hero.requirements": "macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT) · Notarized by Apple",
 
   "why.title": "Why Sleep Steward?",
   "why.awake": "Keep your Mac awake while there is work to do: from the menu bar, for a set time or until a time of day, or while AI agents, chosen apps or commands work. With the lid closed, it goes to sleep once they are done.",
