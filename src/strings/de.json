@@ -73,11 +73,11 @@
   "editions.lite.privacy": "Datenschutzerklärung",
 
   "support.title": "Sleep Steward unterstützen",
-  "support.intro": "Sleep Steward ist kostenlos, mit allen Funktionen, und das bleibt so. Wenn es dir nützt, kannst du der Person dahinter einen Kaffee spendieren.",
+  "support.intro": "Sleep Steward ist kostenlos, mit allen Funktionen, und das bleibt so. Wenn es dir nützt, kannst du mir einen Kaffee spendieren.",
   "support.button": "Spendier mir einen Kaffee",
   "support.terms.title": "Über Spenden",
   "support.terms.gift": "Eine Spende ist ein Geschenk: Sie schaltet keine Funktion frei und bringt weder bevorzugten Support noch eine Nennung oder andere Gegenleistung.",
-  "support.terms.recipient": "Spenden gehen an MACH 73, das Unternehmen der Person, die Sleep Steward entwickelt. Sie helfen, den Apple-Developer-Account und die KI-Accounts zu bezahlen, und danken dieser Person für die Zeit, die in die App fließt.",
+  "support.terms.recipient": "Spenden gehen aus steuerlichen Gründen an mein Unternehmen MACH 73: Sie helfen, die KI- und Apple-Developer-Accounts zu bezahlen, und danken mir für die Zeit (mehr als 100 Stunden), die in die App geflossen ist.",
   "support.terms.receipt": "Es wird keine Spendenquittung ausgestellt: Spenden sind nicht steuerlich absetzbar.",
   "support.terms.payment": "Zahlungen werden von Stripe zu dessen Bedingungen abgewickelt. Sleep Steward sieht deine Zahlungsdaten nie.",
   "support.terms.refund": "Für eine Erstattung nutze die Kontaktangaben auf deinem Stripe-Beleg.",

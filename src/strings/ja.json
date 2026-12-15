@@ -73,11 +73,11 @@
   "editions.lite.privacy": "プライバシーポリシー",
 
   "support.title": "Sleep Stewardを支援",
-  "support.intro": "Sleep Stewardは全機能を無料で利用でき、今後も無料です。役に立ったら、開発者にコーヒーを一杯ごちそうすることもできます。",
+  "support.intro": "Sleep Stewardは全機能を無料で利用でき、今後も無料です。役に立ったら、コーヒーを一杯ごちそうしてください。",
   "support.button": "コーヒーをおごる",
   "support.terms.title": "寄付について",
   "support.terms.gift": "寄付は贈与です。機能が追加されることはなく、優先サポート、名前の掲載、その他の見返りもありません。",
-  "support.terms.recipient": "寄付は、Sleep Stewardの開発者の会社であるMACH 73が受け取ります。Apple DeveloperとAIのアカウント費用に充てられるほか、アプリに時間を費やした開発者への感謝となります。",
+  "support.terms.recipient": "寄付は税務上の理由から私の会社MACH 73が受け取ります。AIとApple Developerのアカウント費用に充てられるほか、アプリに費やした時間（100時間以上）へのお礼にもなります。",
   "support.terms.receipt": "税控除用の領収書は発行しません。寄付は税控除の対象外です。",
   "support.terms.payment": "支払いはStripeが同社の規約に基づいて処理します。支払い情報がSleep Stewardに知らされることはありません。",
   "support.terms.refund": "返金を希望する場合は、Stripeの領収書に記載の連絡先にお問い合わせください。",
