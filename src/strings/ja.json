@@ -24,7 +24,7 @@
   "hero.download": "Sleep Stewardをダウンロード",
   "hero.download.short": "ダウンロード",
   "hero.source": "ソースコードを見る",
-  "hero.requirements": "macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT）",
+  "hero.requirements": "macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT） · Appleの公証済み",
 
   "why.title": "Sleep Stewardを使う理由",
   "why.awake": "作業があるあいだは、Macのスリープを防止できます。メニューバーから時間や時刻を指定するほか、AIエージェントや選んだアプリ・コマンドの作業中も防止できます。ふたを閉じている場合は、作業がすべて終わるとスリープします。",

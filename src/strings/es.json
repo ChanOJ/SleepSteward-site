@@ -24,7 +24,7 @@
   "hero.download": "Descargar Sleep Steward",
   "hero.download.short": "Descargar",
   "hero.source": "Ver el código fuente",
-  "hero.requirements": "macOS 14 Sonoma o posterior · Chip de Apple e Intel · Gratis y de código abierto (MIT)",
+  "hero.requirements": "macOS 14 Sonoma o posterior · Chip de Apple e Intel · Gratis y de código abierto (MIT) · Certificado ante notario por Apple",
 
   "why.title": "¿Por qué Sleep Steward?",
   "why.awake": "Mantén activo tu Mac mientras haya trabajo: desde la barra de menús, durante un tiempo o hasta una hora concreta, o mientras trabajan agentes de IA, las apps o los comandos elegidos. Con la tapa cerrada, entra en reposo cuando terminan.",
@@ -97,7 +97,7 @@
   "install.service_html": "Permite el servicio en segundo plano: en <strong>Ajustes del Sistema &gt; General &gt; Ítems de inicio y extensiones</strong> (<strong>Ítems de inicio</strong> en macOS 14), activa el interruptor de <strong>Sleep Steward</strong> y autentícate.",
   "install.homebrew_html": "O instálalo con <a href=\"https://brew.sh\">Homebrew</a> y sigue después los dos últimos pasos:",
   "install.all_releases": "Todas las versiones y sumas de comprobación",
-  "install.signed": "Las versiones están firmadas con un Developer ID de Apple y notarizadas por Apple.",
+  "install.signed": "Las versiones están firmadas con un Developer ID de Apple y certificadas ante notario por Apple.",
   "install.updates": "Sleep Steward busca actualizaciones una vez a la semana, algo que puedes desactivar; el menú también ofrece \"Buscar actualizaciones…\".",
 
   "faq.title": "Preguntas y respuestas",

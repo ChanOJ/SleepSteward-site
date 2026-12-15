@@ -24,7 +24,7 @@
   "hero.download": "下载 Sleep Steward",
   "hero.download.short": "下载",
   "hero.source": "查看源代码",
-  "hero.requirements": "macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT）",
+  "hero.requirements": "macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT） · 经过 Apple 公证",
 
   "why.title": "为什么用 Sleep Steward？",
   "why.awake": "有工作要做时，让 Mac 保持唤醒：从菜单栏设定时长或截止时间，或在 AI 代理、所选 App 或命令工作时保持唤醒。合盖状态下，全部完成后 Mac 进入睡眠。",
