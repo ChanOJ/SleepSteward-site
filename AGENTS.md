@@ -23,9 +23,10 @@ this repository: the build reads it); its `AGENTS.md` rules on public text apply
   `docs/localization.md` and its UI translations.
 - The lead of the home page and the help introduction are the app's About taglines: never copy
   them into `src/strings/` (the build reads them from the app's latest release).
-- No cookies, no analytics, no third-party resources. A new resource changes both the `<meta>`
-  policy of `src/*.html` and the CSP of `infra/main.tf`; hosting or logging changes update
-  `faq.privacy.site` and `privacy.updated` in every language.
+- No cookies, no analytics script, no third-party resources (visits are counted from bunny.net's
+  access logs, README "Hosting"). A new resource changes both the `<meta>` policy of
+  `src/*.html` and the CSP of `infra/main.tf`; hosting or logging changes update
+  `faq.privacy.site_html` and `privacy.updated` in every language.
 - Merging publishes nothing: **Deploy** runs at each final release of the app, or by hand. Check
   that `main` describes nothing unreleased before a manual run.
 - `infra/`: check the plan; apply only on request (README "Hosting").
