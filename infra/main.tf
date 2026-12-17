@@ -51,11 +51,11 @@ resource "bunnynet_pullzone" "this" {
   block_no_referer = true
   cache_chunked    = true
 
-  # Access logs without any IP address, kept 3 days by bunny.net: the privacy policy says so
-  # (privacy.* and faq.privacy.site in src/strings/).
-  log_enabled          = true
-  log_anonymized       = true
-  log_anonymized_style = "Drop"
+  # Access logs with full IP addresses, kept 3 days by bunny.net: ChanOJ/Site-Analytics imports
+  # them hourly into GoatCounter, which needs the IP to tell visits apart (bunny.net DPA signed).
+  # The privacy texts say so (faq.privacy.site_html in src/strings/): change them together.
+  log_enabled    = true
+  log_anonymized = false
 
   # CDN cache: 30 days (purged by scripts/deploy.py on each deployment). Browsers: 10 minutes
   # for pages; style sheets, scripts and images carry ?v=<hash> and are kept a year (edge rule

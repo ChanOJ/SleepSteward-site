@@ -76,8 +76,11 @@ leaves out ClamStop Lite (`LITE_ON_SALE = False`: the template parts between `<!
   query string too, so `/fr?x=1` lands on `/fr?x=1/` (404): accepted, every link has the slash.
 - Missing pages get `404.html` (status 404).
 - `.txt` files get `Content-Type: text/plain; charset=utf-8` (bunny.net sends no charset).
-- Access logs keep no IP address (`log_anonymized_style = "Drop"`) and bunny.net deletes them
-  after 3 days: the privacy texts say so (`faq.privacy.site`). Change them together.
+- Access logs keep full IP addresses (`log_anonymized = false`) and bunny.net deletes them after
+  3 days. The private repository ChanOJ/Site-Analytics imports them every hour, from GitHub
+  Actions and without storing them, into GoatCounter (EU), which counts visits without script or
+  cookie (bunny.net DPA signed). The privacy texts say so (`faq.privacy.site_html`): change them
+  together.
 - An `infra/` change needs a manual apply after the merge:
   `gh workflow run infra.yml --ref main -f action=apply`, then pull the state commit. The apply
   pushes that commit to `main`, so `main` has only the ruleset "protect-default-branch" (no
