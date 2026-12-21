@@ -33,7 +33,7 @@
   <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
   <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
-  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <link rel="stylesheet" href="../../style.css?v=9779c0cf52">
   <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/fr/ai-agents/#article", "headline": "Comment garder mon Mac allumé pendant qu'un agent IA travaille ?", "description": "Garder un Mac allumé pendant qu'un agent IA de code travaille, même capot fermé : caffeinate et ses limites, ou des hooks qui laissent le Mac se mettre en veille ensuite.", "inLanguage": "fr", "url": "https://sleepsteward.mach73.eu/fr/ai-agents/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/fr/ai-agents/", "image": "https://sleepsteward.mach73.eu/img/og-fr.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "fr", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Quels agents IA sont pris en charge ?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe et Kiro CLI ont un hook. D'autres apps et commandes peuvent être ajoutées dans l'onglet Maintenir en éveil : le Mac reste alors allumé pendant qu'elles travaillent."}}, {"@type": "Question", "name": "Puis-je fermer le capot pendant que l'agent travaille ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Capot fermé, le Mac reste allumé jusqu'à la fin de la tâche, puis se met en veille. Des protections y mettent fin plus tôt si le Mac chauffe beaucoup ou si la batterie est faible."}}, {"@type": "Question", "name": "Sleep Steward voit-il ce que fait l'agent ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le hook indique seulement à Sleep Steward quand un agent commence et termine son travail, et Sleep Steward n'envoie rien à ce sujet nulle part."}}]}]}</script>
 </head>
@@ -75,8 +75,8 @@
       <p>Dans les réglages de Sleep Steward, onglet <strong>Maintenir en éveil</strong>, activez <strong>Rester en éveil pendant que les agents IA travaillent</strong>. Sleep Steward ajoute un petit hook aux réglages de chaque agent, pour que l'agent lui signale quand il commence et termine son travail. Le Mac reste allumé tant que l'un d'eux travaille, même capot fermé, et peut se mettre en veille environ 90 secondes après qu'ils ont tous terminé. Des hooks existent pour Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe et Kiro CLI ; des apps et des commandes choisies peuvent garder le Mac allumé de la même façon.</p>
       <figure class="shot shot-stay-awake">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/stay-awake-fr-dark.png?v=40238a593a" width="640" height="568">
-    <img src="../../img/stay-awake-fr-light.png?v=74621b18ff" width="640" height="568" alt="Réglages de Sleep Steward, onglet Maintenir en éveil : &quot;Rester en éveil pendant que les agents IA travaillent&quot; est activé, et des apps choisies comme HandBrake et ffmpeg gardent le Mac allumé pendant qu&#x27;elles travaillent.">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/stay-awake-fr-dark.png?v=3a87a0d44a" width="640" height="568">
+    <img src="../../img/stay-awake-fr-light.png?v=22f4eb6d4c" width="640" height="568" alt="Réglages de Sleep Steward, onglet Maintenir en éveil : &quot;Rester en éveil pendant que les agents IA travaillent&quot; est activé, et des apps choisies comme HandBrake et ffmpeg gardent le Mac allumé pendant qu&#x27;elles travaillent.">
   </picture>
   <figcaption>Onglet Maintenir en éveil : les agents IA, puis les apps et commandes choisies.</figcaption>
 </figure>
@@ -84,7 +84,7 @@
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Télécharger Sleep Steward</a>
         <a href="../">Accueil de Sleep Steward</a>
       </p>
-      <p class="fine">macOS 14 Sonoma ou ultérieur · Puce Apple ou Intel · Gratuit et open source (MIT) · Authentifié par Apple</p>
+      <ul class="tags"><li>macOS 14 Sonoma ou ultérieur</li><li>Puce Apple ou Intel</li><li>Gratuit et open source (MIT)</li><li>Authentifié par Apple</li></ul>
     </article>
 
     <section id="faq" class="prose" aria-labelledby="faq-title">

@@ -33,7 +33,7 @@
   <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
   <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
-  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <link rel="stylesheet" href="../../style.css?v=9779c0cf52">
   <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/fr/hibernation/#article", "headline": "Pourquoi la batterie de mon MacBook se vide-t-elle en veille ?", "description": "Pourquoi un MacBook en veille perd de la batterie, pourquoi standbydelay est sans effet sur puce Apple, la commande pmset d'hibernation, et l'hibernation différée.", "inLanguage": "fr", "url": "https://sleepsteward.mach73.eu/fr/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/fr/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-fr.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "fr", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Combien de temps prend le réveil après une hibernation ?", "acceptedAnswer": {"@type": "Answer", "text": "Quelques secondes de plus qu'après une veille, le temps de relire la mémoire depuis le disque. Ouvrez le capot ou appuyez sur une touche, comme d'habitude."}}, {"@type": "Question", "name": "standbydelay fonctionne-t-il sur puce Apple ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. pmset accepte standbydelaylow et standbydelayhigh sur un Mac avec puce Apple, mais ils n'apparaissent jamais dans pmset -g et le Mac ne passe pas en hibernation après le délai. Sleep Steward programme lui-même l'hibernation."}}, {"@type": "Question", "name": "Que deviennent les disques externes ?", "acceptedAnswer": {"@type": "Answer", "text": "L'hibernation coupe l'alimentation des ports : un disque encore monté a disparu au réveil, et macOS signale qu'il n'a pas été éjecté correctement. Éjectez les disques avant de ranger le Mac ; \"Mettre en hibernation\", dans le menu de Sleep Steward, les éjecte d'abord."}}]}]}</script>
 </head>
@@ -76,8 +76,8 @@ sudo pmset -a hibernatemode 3</code></pre>
       <p>Dans les réglages de Sleep Steward, onglet <strong>Général</strong>, <strong>Hibernation</strong> règle combien de temps le Mac reste en veille avant de passer en hibernation : de 5 minutes à 4 heures, tout de suite, ou jamais. Les courtes pauses gardent un réveil rapide, et un Mac rangé plusieurs jours garde sa charge. Avec <strong>Réglages différents sur batterie</strong>, la batterie a son propre délai. Dans l'onglet <strong>Sécurité</strong>, <strong>Hiberner quand la batterie est faible</strong> fait passer le Mac en hibernation dès la fermeture du capot sous le niveau de votre choix. L'hibernation demande que <strong>À la fermeture du capot</strong> soit réglé sur <strong>Mise en veille, même avec un écran branché</strong>.</p>
       <figure class="shot shot-settings">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-fr-dark.png?v=7c95036d37" width="640" height="752">
-    <img src="../../img/settings-fr-light.png?v=bc71224bdc" width="640" height="752" alt="Réglages de Sleep Steward, onglet Général : &quot;Hibernation&quot; est réglé sur 1 heure, sous &quot;À la fermeture du capot&quot;.">
+    <source media="(prefers-color-scheme: dark)" srcset="../../img/settings-fr-dark.png?v=7e3147c2b0" width="640" height="752">
+    <img src="../../img/settings-fr-light.png?v=eb66dd31fe" width="640" height="752" alt="Réglages de Sleep Steward, onglet Général : &quot;Hibernation&quot; est réglé sur 1 heure, sous &quot;À la fermeture du capot&quot;.">
   </picture>
   <figcaption>Onglet Général : hibernation après 1 heure de veille.</figcaption>
 </figure>
@@ -85,7 +85,7 @@ sudo pmset -a hibernatemode 3</code></pre>
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Télécharger Sleep Steward</a>
         <a href="../">Accueil de Sleep Steward</a>
       </p>
-      <p class="fine">macOS 14 Sonoma ou ultérieur · Puce Apple ou Intel · Gratuit et open source (MIT) · Authentifié par Apple</p>
+      <ul class="tags"><li>macOS 14 Sonoma ou ultérieur</li><li>Puce Apple ou Intel</li><li>Gratuit et open source (MIT)</li><li>Authentifié par Apple</li></ul>
     </article>
 
     <section id="faq" class="prose" aria-labelledby="faq-title">
