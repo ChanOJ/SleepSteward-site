@@ -24,7 +24,7 @@
   "hero.download": "Descargar Sleep Steward",
   "hero.download.short": "Descargar",
   "hero.source": "Ver el código fuente",
-  "hero.requirements": "macOS 14 Sonoma o posterior · Chip de Apple e Intel · Gratis y de código abierto (MIT) · Certificado ante notario por Apple",
+  "hero.requirements_html": "<li>macOS 14 Sonoma o posterior</li><li>Chip de Apple e Intel</li><li>Gratis y de código abierto (MIT)</li><li>Certificado ante notario por Apple</li>",
 
   "why.title": "¿Por qué Sleep Steward?",
   "why.awake": "Mantén activo tu Mac mientras haya trabajo: desde la barra de menús, durante un tiempo o hasta una hora concreta, o mientras trabajan agentes de IA, las apps o los comandos elegidos. Con la tapa cerrada, entra en reposo cuando terminan.",
@@ -39,7 +39,7 @@
   "features.clamshell.title": "Reposo, incluso con una pantalla conectada",
   "features.clamshell.text": "Al cerrar la tapa, el Mac puede entrar en reposo, haya lo que haya conectado, aunque se esté reproduciendo audio o una app le pida seguir activo. No se fuerza la salida de ninguna app.",
   "features.hibernate.title": "Hibernación o reposo híbrido",
-  "features.hibernate.text": "Tú eliges cuándo hiberna el Mac: de inmediato, nunca o tras un reposo de entre 5 minutos y 4 horas, y si quieres con otra opción cuando funciona con batería. Con poca batería, Sleep Steward también puede hacer que hiberne al momento. En un Mac de escritorio, el reposo híbrido guarda la memoria en el disco al entrar en reposo: tu trabajo sobrevive a un corte de corriente y el Mac se reactiva tan rápido como tras un reposo normal.",
+  "features.hibernate.text": "Tras un reposo de 5 minutos a 4 horas, con otra opción con batería, o al momento cuando queda poca batería. En un Mac de escritorio, el reposo híbrido conserva tu trabajo si se corta la corriente, sin una reactivación más lenta.",
   "features.awake.title": "Activo cuando lo necesites",
   "features.awake.text": "Desde la barra de menús, mantén activo el Mac, incluso con la tapa cerrada: de 5 minutos a 8 horas, hasta una hora concreta o hasta que lo desactives. Antes del final, un aviso te ofrece 30 minutos más.",
   "features.agents.title": "Agentes de IA y apps en actividad",
@@ -87,16 +87,15 @@
 
   "requirements.title": "Requisitos",
   "requirements.macos": "macOS 14 Sonoma o posterior.",
-  "requirements.hardware": "Un Mac con chip de Apple o procesador Intel: un MacBook, o un Mac mini, iMac, Mac Studio o Mac Pro.",
+  "requirements.hardware": "Un Mac con chip de Apple o procesador Intel.",
   "requirements.admin": "Permisos de administración, una sola vez, para permitir el servicio en segundo plano.",
 
   "install.steps": "Pasos",
   "install.download_html": "Descarga el archivo <code>.dmg</code> de la <a href=\"{{@download}}\">última versión</a>.",
   "install.copy_html": "Ábrelo, arrastra <strong>Sleep Steward</strong> a <strong>Aplicaciones</strong> y expulsa la imagen de disco.",
   "install.open": "Abre Sleep Steward desde la carpeta Aplicaciones.",
-  "install.service_html": "Permite el servicio en segundo plano: en <strong>Ajustes del Sistema &gt; General &gt; Ítems de inicio y extensiones</strong> (<strong>Ítems de inicio</strong> en macOS 14), activa el interruptor de <strong>Sleep Steward</strong> y autentícate.",
+  "install.service_html": "Permite el servicio en segundo plano.",
   "install.homebrew_html": "O instálalo con <a href=\"https://brew.sh\">Homebrew</a> y sigue después los dos últimos pasos:",
-  "install.all_releases": "Todas las versiones y sumas de comprobación",
   "install.signed": "Las versiones están firmadas con un Developer ID de Apple y certificadas ante notario por Apple.",
   "install.updates": "Sleep Steward busca actualizaciones una vez a la semana, algo que puedes desactivar; el menú también ofrece \"Buscar actualizaciones…\".",
 

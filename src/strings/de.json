@@ -24,7 +24,7 @@
   "hero.download": "Sleep Steward herunterladen",
   "hero.download.short": "Herunterladen",
   "hero.source": "Quellcode ansehen",
-  "hero.requirements": "macOS 14 Sonoma oder neuer · Apple Chip und Intel · Kostenlos und Open Source (MIT) · Von Apple beglaubigt",
+  "hero.requirements_html": "<li>macOS 14 Sonoma oder neuer</li><li>Apple Chip und Intel</li><li>Kostenlos und Open Source (MIT)</li><li>Von Apple beglaubigt</li>",
 
   "why.title": "Warum Sleep Steward?",
   "why.awake": "Halte deinen Mac wach, solange es etwas zu tun gibt: aus der Menüleiste, für eine bestimmte Dauer oder bis zu einer Uhrzeit, oder solange KI-Agenten, ausgewählte Apps oder Befehle arbeiten. Bei geschlossenem Deckel wechselt er in den Ruhezustand, sobald alles erledigt ist.",
@@ -39,7 +39,7 @@
   "features.clamshell.title": "Ruhezustand, auch mit angeschlossenem Bildschirm",
   "features.clamshell.text": "Beim Zuklappen kann der Mac in den Ruhezustand wechseln, egal was angeschlossen ist, auch wenn Audio läuft oder eine App ihn wach halten will. Keine App wird zwangsweise beendet.",
   "features.hibernate.title": "Tiefschlaf oder Hybrid-Ruhezustand",
-  "features.hibernate.text": "Du legst fest, wann der Mac in den Tiefschlaf wechselt: sofort, nie oder nach 5 Minuten bis 4 Stunden Ruhezustand, auf Wunsch im Batteriebetrieb anders. Bei niedrigem Batteriestand kann Sleep Steward den Mac auch gleich in den Tiefschlaf versetzen. Auf einem Desktop-Mac sichert der Hybrid-Ruhezustand den Arbeitsspeicher beim Einschlafen auf die Festplatte: Deine Arbeit übersteht einen Stromausfall, und der Mac wacht so schnell auf wie aus dem normalen Ruhezustand.",
+  "features.hibernate.text": "Nach 5 Minuten bis 4 Stunden Ruhezustand, im Batteriebetrieb auf Wunsch anders, oder sofort bei niedrigem Batteriestand. Auf einem Desktop-Mac bewahrt der Hybrid-Ruhezustand deine Arbeit bei einem Stromausfall, ohne langsameres Aufwachen.",
   "features.awake.title": "Wach bleiben, wenn du es brauchst",
   "features.awake.text": "Über die Menüleiste hältst du den Mac wach, auch bei geschlossenem Deckel: 5 Minuten bis 8 Stunden lang, bis zu einer Uhrzeit oder bis du es ausschaltest. Vor dem Ende bietet dir eine Erinnerung 30 weitere Minuten an.",
   "features.agents.title": "Während KI-Agenten und Apps arbeiten",
@@ -87,16 +87,15 @@
 
   "requirements.title": "Voraussetzungen",
   "requirements.macos": "macOS 14 Sonoma oder neuer.",
-  "requirements.hardware": "Ein Mac mit Apple Chip oder Intel-Prozessor: ein MacBook oder ein Mac mini, iMac, Mac Studio oder Mac Pro.",
+  "requirements.hardware": "Ein Mac mit Apple Chip oder Intel-Prozessor.",
   "requirements.admin": "Einmalig Administratorrechte, um den Hintergrunddienst zu erlauben.",
 
   "install.steps": "Schritte",
   "install.download_html": "Lade die <code>.dmg</code>-Datei der <a href=\"{{@download}}\">neuesten Version</a> herunter.",
   "install.copy_html": "Öffne sie, ziehe <strong>Sleep Steward</strong> auf <strong>Programme</strong> und wirf dann das Disk-Image aus.",
   "install.open": "Öffne Sleep Steward aus dem Ordner \"Programme\".",
-  "install.service_html": "Erlaube den Hintergrunddienst: Aktiviere unter <strong>Systemeinstellungen &gt; Allgemein &gt; Anmeldeobjekte &amp; Erweiterungen</strong> (<strong>Anmeldeobjekte</strong> unter macOS 14) den Schalter bei <strong>Sleep Steward</strong> und authentifiziere dich.",
+  "install.service_html": "Erlaube den Hintergrunddienst.",
   "install.homebrew_html": "Oder installiere Sleep Steward mit <a href=\"https://brew.sh\">Homebrew</a> und folge dann den letzten beiden Schritten:",
-  "install.all_releases": "Alle Versionen und Prüfsummen",
   "install.signed": "Die Versionen sind mit einer Apple Developer ID signiert und von Apple beglaubigt.",
   "install.updates": "Sleep Steward sucht einmal pro Woche nach Updates (abschaltbar); im Menü gibt es außerdem \"Nach Updates suchen …\".",
 

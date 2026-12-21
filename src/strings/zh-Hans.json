@@ -24,7 +24,7 @@
   "hero.download": "下载 Sleep Steward",
   "hero.download.short": "下载",
   "hero.source": "查看源代码",
-  "hero.requirements": "macOS 14 Sonoma 或更高版本 · Apple 芯片与 Intel · 免费开源（MIT） · 经过 Apple 公证",
+  "hero.requirements_html": "<li>macOS 14 Sonoma 或更高版本</li><li>Apple 芯片与 Intel</li><li>免费开源（MIT）</li><li>经过 Apple 公证</li>",
 
   "why.title": "为什么用 Sleep Steward？",
   "why.awake": "有工作要做时，让 Mac 保持唤醒：从菜单栏设定时长或截止时间，或在 AI 代理、所选 App 或命令工作时保持唤醒。合盖状态下，全部完成后 Mac 进入睡眠。",
@@ -39,7 +39,7 @@
   "features.clamshell.title": "连接显示器也能合盖睡眠",
   "features.clamshell.text": "无论连接了什么设备，即使正在播放音频或某个 App 要求保持唤醒，合盖都可以让 Mac 进入睡眠。不会强制退出任何 App。",
   "features.hibernate.title": "休眠或混合睡眠",
-  "features.hibernate.text": "何时休眠由你决定：立即、睡眠 5 分钟到 4 小时后，或从不休眠；使用电池时还可单独设置。电量低时，Sleep Steward 也可以让 Mac 立即休眠。在台式 Mac 上，混合睡眠会在进入睡眠时把内存内容存到磁盘：断电后工作不会丢失，唤醒速度与普通睡眠一样快。",
+  "features.hibernate.text": "睡眠 5 分钟到 4 小时后休眠（使用电池时可单独设置），电量低时也可立即休眠。在台式 Mac 上，混合睡眠可让工作在断电后依然保留，唤醒也不会变慢。",
   "features.awake.title": "需要时保持唤醒",
   "features.awake.text": "在菜单栏中让 Mac 保持唤醒，合盖时也可以：持续 5 分钟到 8 小时、直到指定时间，或直到你将其关闭。结束前会发出提醒，可延长 30 分钟。",
   "features.agents.title": "AI 代理和 App 工作时",
@@ -87,16 +87,15 @@
 
   "requirements.title": "系统要求",
   "requirements.macos": "macOS 14 Sonoma 或更高版本。",
-  "requirements.hardware": "配备 Apple 芯片或 Intel 处理器的 Mac：MacBook、Mac mini、iMac、Mac Studio 或 Mac Pro。",
+  "requirements.hardware": "配备 Apple 芯片或 Intel 处理器的 Mac。",
   "requirements.admin": "管理员权限（仅需一次），用于允许后台服务。",
 
   "install.steps": "步骤",
   "install.download_html": "从<a href=\"{{@download}}\">最新版本</a>下载 <code>.dmg</code> 文件。",
   "install.copy_html": "打开它，将 <strong>Sleep Steward</strong> 拖到<strong>应用程序</strong>上，然后推出磁盘映像。",
   "install.open": "从\"应用程序\"文件夹打开 Sleep Steward。",
-  "install.service_html": "允许后台服务：在<strong>系统设置 &gt; 通用 &gt; 登录项与扩展</strong>（macOS 14 中为<strong>登录项</strong>）中打开 <strong>Sleep Steward</strong> 开关并验证身份。",
+  "install.service_html": "允许后台服务。",
   "install.homebrew_html": "也可以用 <a href=\"https://brew.sh\">Homebrew</a> 安装，然后完成最后两个步骤：",
-  "install.all_releases": "所有版本和校验和",
   "install.signed": "发布版本使用 Apple Developer ID 签名，并经过 Apple 公证。",
   "install.updates": "Sleep Steward 每周检查一次更新（可关闭）；菜单中也提供\"检查更新…\"。",
 

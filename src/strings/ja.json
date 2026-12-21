@@ -24,7 +24,7 @@
   "hero.download": "Sleep Stewardをダウンロード",
   "hero.download.short": "ダウンロード",
   "hero.source": "ソースコードを見る",
-  "hero.requirements": "macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT） · Appleの公証済み",
+  "hero.requirements_html": "<li>macOS 14 Sonoma以降</li><li>AppleシリコンとIntel</li><li>無料のオープンソース（MIT）</li><li>Appleの公証済み</li>",
 
   "why.title": "Sleep Stewardを使う理由",
   "why.awake": "作業があるあいだは、Macのスリープを防止できます。メニューバーから時間や時刻を指定するほか、AIエージェントや選んだアプリ・コマンドの作業中も防止できます。ふたを閉じている場合は、作業がすべて終わるとスリープします。",
@@ -39,7 +39,7 @@
   "features.clamshell.title": "ディスプレイを接続していてもスリープ",
   "features.clamshell.text": "何を接続していても、音声の再生中やアプリがスリープを妨げようとしているときでも、ふたを閉じたらMacをスリープさせることができます。アプリが強制終了されることはありません。",
   "features.hibernate.title": "ハイバネーション、またはハイブリッドスリープ",
-  "features.hibernate.text": "ハイバネーションするタイミングを選べます（すぐ、スリープの5分〜4時間後、またはしない）。バッテリー使用時は別の設定にもできます。バッテリー残量が少ないときに、すぐハイバネーションさせることもできます。デスクトップMacでは、ハイブリッドスリープがスリープ時にメモリの内容をディスクに保存します。停電しても作業内容は失われず、復帰は通常のスリープと同じくらい速いままです。",
+  "features.hibernate.text": "スリープの5分〜4時間後に（バッテリー使用時は別の設定も可）、またはバッテリー残量が少ないときはすぐにハイバネーションします。デスクトップMacでは、ハイブリッドスリープなら停電しても作業内容が失われず、復帰も遅くなりません。",
   "features.awake.title": "必要なときはスリープ防止",
   "features.awake.text": "メニューバーから、5分〜8時間、指定の時刻まで、またはオフにするまで、ふたを閉じた状態でもスリープを防げます。終了前の通知で30分延長できます。",
   "features.agents.title": "AIエージェントと作業中のアプリ",
@@ -87,16 +87,15 @@
 
   "requirements.title": "動作環境",
   "requirements.macos": "macOS 14 Sonoma以降。",
-  "requirements.hardware": "AppleシリコンまたはIntelプロセッサ搭載のMac：MacBook、Mac mini、iMac、Mac Studio、Mac Pro。",
+  "requirements.hardware": "AppleシリコンまたはIntelプロセッサ搭載のMac。",
   "requirements.admin": "バックグラウンドサービスを許可するための管理者権限（一度だけ）。",
 
   "install.steps": "手順",
   "install.download_html": "<a href=\"{{@download}}\">最新リリース</a>から<code>.dmg</code>ファイルをダウンロードします。",
   "install.copy_html": "ファイルを開き、<strong>Sleep Steward</strong>を<strong>アプリケーション</strong>にドラッグしてから、ディスクイメージを取り出します。",
   "install.open": "\"アプリケーション\"フォルダからSleep Stewardを開きます。",
-  "install.service_html": "バックグラウンドサービスを許可します。<strong>システム設定 &gt; 一般 &gt; ログイン項目と機能拡張</strong>（macOS 14では<strong>ログイン項目</strong>）で<strong>Sleep Steward</strong>のスイッチをオンにして認証します。",
+  "install.service_html": "バックグラウンドサービスを許可します。",
   "install.homebrew_html": "<a href=\"https://brew.sh\">Homebrew</a>でインストールすることもできます。その後、最後の2つの手順を行います：",
-  "install.all_releases": "すべてのリリースとチェックサム",
   "install.signed": "リリースはAppleのDeveloper IDで署名され、Appleの公証を受けています。",
   "install.updates": "Sleep Stewardは週に1回アップデートを確認します（オフにできます）。メニューの\"アップデートを確認…\"からも確認できます。",
 

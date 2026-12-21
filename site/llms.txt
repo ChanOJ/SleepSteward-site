@@ -17,7 +17,7 @@ Sleep Steward: keep your MacBook awake, or asleep when the lid closes. Free and 
 ## Features
 
 - Sleep, even with a screen plugged in: Closing the lid can put the Mac to sleep, whatever is connected, even while audio plays or an app asks it to stay awake. No app is force-quit.
-- Hibernation, or hybrid sleep: After 5 minutes to 4 hours of sleep, immediately, or never, with another choice on battery if you like. Sleep Steward can also hibernate at once when the battery is low. On a desktop Mac, hybrid sleep saves the memory to disk as it goes to sleep: your work survives a power cut, and it wakes as fast as from a normal sleep.
+- Hibernation, or hybrid sleep: After 5 minutes to 4 hours of sleep, with another choice on battery, or at once when the battery is low. On a desktop Mac, hybrid sleep keeps your work through a power cut, without a slower wake.
 - Stay Awake when you need it: From the menu bar, for 5 minutes to 8 hours, until a time of day or until you turn it off, even with the lid closed. A reminder offers 30 more minutes before the end.
 - AI agents and apps that work: The Mac can stay awake while AI agents, chosen apps or commands work, then sleep when they are done. Hooks exist for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, Mistral Vibe and Kiro CLI. With fast user switching, every open account counts.
 - Rules: Sleep, stay awake or do what macOS does when the lid closes, depending on the power adapter, an external screen, the time and the day of the week.

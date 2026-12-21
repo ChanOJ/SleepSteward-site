@@ -33,7 +33,7 @@
   <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
   <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
-  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <link rel="stylesheet" href="../../style.css?v=9779c0cf52">
   <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/ja/hibernation/#article", "headline": "スリープ中にMacBookのバッテリーが減るのはなぜですか？", "description": "スリープ中にMacBookのバッテリーが減る理由、Appleシリコンでstandbydelayが効かない理由、ハイバネーション（休止状態）のpmsetコマンド、選んだ時間後のハイバネーション。", "inLanguage": "ja", "url": "https://sleepsteward.mach73.eu/ja/hibernation/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/ja/hibernation/", "image": "https://sleepsteward.mach73.eu/img/og-ja.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "ja", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "ハイバネーションからの復帰にはどれくらいかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ディスクからメモリを読み戻すため、スリープからの復帰より数秒長くかかります。いつもどおり、ふたを開けるかキーを押します。"}}, {"@type": "Question", "name": "Appleシリコンでstandbydelayは効きますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。AppleシリコンのMacでもpmsetはstandbydelaylowとstandbydelayhighを受け付けますが、pmset -gには表示されず、Macはその時間が過ぎてもハイバネーションしません。Sleep Stewardは、ハイバネーションを自分でスケジュールします。"}}, {"@type": "Question", "name": "外部ディスクはどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ハイバネーション中はポートへの給電が止まるため、マウントしたままのディスクはMacの復帰時に外れており、macOSは正しく取り出されなかったと表示します。Macをしまう前にディスクを取り出してください。Sleep Stewardのメニューの\"今すぐハイバネーション\"は、先にディスクを取り出します。"}}]}]}</script>
 </head>
@@ -85,7 +85,7 @@ sudo pmset -a hibernatemode 3</code></pre>
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Stewardをダウンロード</a>
         <a href="../">Sleep Stewardのホームページ</a>
       </p>
-      <p class="fine">macOS 14 Sonoma以降 · AppleシリコンとIntel · 無料のオープンソース（MIT） · Appleの公証済み</p>
+      <ul class="tags"><li>macOS 14 Sonoma以降</li><li>AppleシリコンとIntel</li><li>無料のオープンソース（MIT）</li><li>Appleの公証済み</li></ul>
     </article>
 
     <section id="faq" class="prose" aria-labelledby="faq-title">

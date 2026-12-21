@@ -24,7 +24,7 @@
   "hero.download": "Download Sleep Steward",
   "hero.download.short": "Download",
   "hero.source": "View the source",
-  "hero.requirements": "macOS 14 Sonoma or later · Apple silicon and Intel · Free and open source (MIT) · Notarized by Apple",
+  "hero.requirements_html": "<li>macOS 14 Sonoma or later</li><li>Apple silicon and Intel</li><li>Free and open source (MIT)</li><li>Notarized by Apple</li>",
 
   "why.title": "Why Sleep Steward?",
   "why.awake": "Keep your Mac awake while there is work to do: from the menu bar, for a set time or until a time of day, or while AI agents, chosen apps or commands work. With the lid closed, it goes to sleep once they are done.",
@@ -39,7 +39,7 @@
   "features.clamshell.title": "Sleep, even with a screen plugged in",
   "features.clamshell.text": "Closing the lid can put the Mac to sleep, whatever is connected, even while audio plays or an app asks it to stay awake. No app is force-quit.",
   "features.hibernate.title": "Hibernation, or hybrid sleep",
-  "features.hibernate.text": "After 5 minutes to 4 hours of sleep, immediately, or never, with another choice on battery if you like. Sleep Steward can also hibernate at once when the battery is low. On a desktop Mac, hybrid sleep saves the memory to disk as it goes to sleep: your work survives a power cut, and it wakes as fast as from a normal sleep.",
+  "features.hibernate.text": "After 5 minutes to 4 hours of sleep, with another choice on battery, or at once when the battery is low. On a desktop Mac, hybrid sleep keeps your work through a power cut, without a slower wake.",
   "features.awake.title": "Stay Awake when you need it",
   "features.awake.text": "From the menu bar, for 5 minutes to 8 hours, until a time of day or until you turn it off, even with the lid closed. A reminder offers 30 more minutes before the end.",
   "features.agents.title": "AI agents and apps that work",
@@ -87,16 +87,15 @@
 
   "requirements.title": "Requirements",
   "requirements.macos": "macOS 14 Sonoma or later.",
-  "requirements.hardware": "A Mac with Apple silicon or an Intel processor: a MacBook, or a Mac mini, iMac, Mac Studio or Mac Pro.",
+  "requirements.hardware": "A Mac with Apple silicon or an Intel processor.",
   "requirements.admin": "Administrator rights, once, to allow the background service.",
 
   "install.steps": "Steps",
   "install.download_html": "Download the <code>.dmg</code> file from the <a href=\"{{@download}}\">latest release</a>.",
   "install.copy_html": "Open it and drag <strong>Sleep Steward</strong> onto <strong>Applications</strong>, then eject it.",
   "install.open": "Open Sleep Steward from the Applications folder.",
-  "install.service_html": "Allow the background service: in <strong>System Settings &gt; General &gt; Login Items &amp; Extensions</strong> (<strong>Login Items</strong> on macOS 14), turn the <strong>Sleep Steward</strong> switch on and authenticate.",
+  "install.service_html": "Allow the background service.",
   "install.homebrew_html": "Or install it with <a href=\"https://brew.sh\">Homebrew</a>, then follow the last two steps:",
-  "install.all_releases": "All releases and checksums",
   "install.signed": "Releases are signed with an Apple Developer ID and notarized by Apple.",
   "install.updates": "Sleep Steward checks for updates once a week, which you can turn off; the menu also offers \"Check for Updates…\".",
 

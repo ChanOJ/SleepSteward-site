@@ -33,7 +33,7 @@
   <link rel="icon" href="../../favicon.ico?v=b05c30edcd" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="../../img/icon-96.png?v=3e7b9e2bbb">
   <link rel="apple-touch-icon" href="../../img/icon-256.png?v=07869feb5a">
-  <link rel="stylesheet" href="../../style.css?v=734872d25c">
+  <link rel="stylesheet" href="../../style.css?v=9779c0cf52">
   <script src="../../site.js?v=0985f8b304"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sleepsteward.mach73.eu/de/lid-closed/#article", "headline": "Wie halte ich mein MacBook zugeklappt wach?", "description": "So hältst du ein MacBook zugeklappt wach: Clamshell-Modus, pmset disablesleep und seine Grenzen, oder Wach bleiben mit Schutzfunktionen für Hitze und Batterie.", "inLanguage": "de", "url": "https://sleepsteward.mach73.eu/de/lid-closed/", "mainEntityOfPage": "https://sleepsteward.mach73.eu/de/lid-closed/", "image": "https://sleepsteward.mach73.eu/img/og-de.png", "datePublished": "2026-12-10", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "author": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}, "publisher": {"@type": "Organization", "name": "MACH 73", "url": "https://www.mach73.eu/"}}, {"@type": "FAQPage", "inLanguage": "de", "about": {"@id": "https://sleepsteward.mach73.eu/#app"}, "mainEntity": [{"@type": "Question", "name": "Ist es sicher, ein MacBook zugeklappt wach zu halten?", "acceptedAnswer": {"@type": "Answer", "text": "Auf einem Schreibtisch, mit genug Luft drumherum, ja: macOS macht im Clamshell-Modus dasselbe. In einer Tasche kann ein ausgelasteter Mac heiß werden. Sleep Steward versetzt ihn in den Ruhezustand, wenn er sehr heiß wird oder der Batteriestand niedrig ist, und kann außerdem das Netzteil voraussetzen."}}, {"@type": "Question", "name": "Bleibt der integrierte Bildschirm an?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bei geschlossenem Deckel schaltet Sleep Steward den integrierten Bildschirm aus. Externe Bildschirme folgen \"Bildschirme beim Wachbleiben\" im Tab \"Wach bleiben\" der Einstellungen."}}, {"@type": "Question", "name": "Funktioniert das ohne externen Monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, auch im Batteriebetrieb. Der Hintergrunddienst von Sleep Steward nutzt dieselbe Systemeinstellung wie pmset disablesleep, nur während des Wachbleibens, und stellt sie danach und bei der Deinstallation der App wieder zurück."}}]}]}</script>
 </head>
@@ -85,7 +85,7 @@ sudo pmset -a disablesleep 0</code></pre>
         <a class="button primary" href="https://github.com/ChanOJ/SleepSteward/releases/latest/download/SleepSteward.dmg" target="_blank" rel="noopener noreferrer">Sleep Steward herunterladen</a>
         <a href="../">Startseite von Sleep Steward</a>
       </p>
-      <p class="fine">macOS 14 Sonoma oder neuer · Apple Chip und Intel · Kostenlos und Open Source (MIT) · Von Apple beglaubigt</p>
+      <ul class="tags"><li>macOS 14 Sonoma oder neuer</li><li>Apple Chip und Intel</li><li>Kostenlos und Open Source (MIT)</li><li>Von Apple beglaubigt</li></ul>
     </article>
 
     <section id="faq" class="prose" aria-labelledby="faq-title">

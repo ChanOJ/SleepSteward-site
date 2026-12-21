@@ -188,6 +188,8 @@ section { scroll-margin-top: 1rem; }
 .rotator .title.current { visibility: visible; opacity: 1; transition: opacity 0.35s 0.35s, visibility 0s 0.35s; }
 .lead { margin: 0 0 2rem; color: var(--muted); font-size: 1.25rem; }
 .fine { color: var(--muted); font-size: 0.9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+.tags li { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 0.15rem 0.75rem; font-size: 0.9rem; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 
