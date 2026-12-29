@@ -44,7 +44,7 @@ def default_app():
 APP = Path(os.environ.get("SLEEPSTEWARD_APP") or default_app())
 ICNS = "Resources/AppIcon.icns"
 APP_SOURCES = "Sources/SleepSteward"
-# The tagline of the app's About tab: one for Sleep Steward, one for ClamStop Lite.
+# The tagline of the app's About tab: one for Sleep Steward, one for Sleep Steward Lite.
 ABOUT_VIEW = f"{APP_SOURCES}/WelcomeView.swift"
 ABOUT_TAGLINES = re.compile(
     r'Text\(Edition\.current\.hasBackgroundService\s*\?\s*"([^"\\]+)"\s*:\s*"([^"\\]+)"\)')
@@ -55,10 +55,10 @@ REPO_URL = "https://github.com/ChanOJ/SleepSteward"
 DEFAULT_LANG = "en"
 # Stripe Payment Link, same as Links.donation in the app and the link in README.md.
 DONATION_URL = "https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200"
-# ClamStop Lite on the Mac App Store. Placeholder (the store's home) until it is on sale: put the
+# Sleep Steward Lite on the Mac App Store. Placeholder (the store's home) until it is on sale: put the
 # product page here then, build, and run the Deploy workflow.
 APP_STORE_URL = "https://apps.apple.com/"
-# The home page leaves out ClamStop Lite (template parts between <!-- lite --> and <!-- /lite -->)
+# The home page leaves out Sleep Steward Lite (template parts between <!-- lite --> and <!-- /lite -->)
 # until it is on sale (owner's request, 2026-12-09); its help and privacy pages stay online, as
 # the App Store listing links to them. Set to True with APP_STORE_URL, build, and run Deploy.
 LITE_ON_SALE = False
@@ -80,7 +80,7 @@ FEATURES = ("clamshell", "hibernate", "awake", "agents", "rules", "safety", "jou
             "private")
 FINAL_TAG = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
 # Pages every language has: the home page ("") and one folder per template of this name. These
-# are ClamStop Lite's help and privacy pages (App Store rules: no download, no home page link).
+# are Sleep Steward Lite's help and privacy pages (App Store rules: no download, no home page link).
 SUBPAGES = ("help", "privacy")
 # Guides of Sleep Steward (docs/brand.md, section 7b): one question each, every language, one
 # shared template (guide.html, whose {{guide.page.x}} reads the string guide.<folder>.x). Folder
@@ -166,7 +166,7 @@ def extract_icons():
 
 def about_taglines(lang):
     """The page strings taken from the app, so that both always say the same: the lead of the home
-    page (Sleep Steward) and the introduction of the help page (ClamStop Lite)."""
+    page (Sleep Steward) and the introduction of the help page (Sleep Steward Lite)."""
     found = ABOUT_TAGLINES.findall(app_file(ABOUT_VIEW).decode())
     if len(found) != 1:
         fail(f"the About taglines were not found in {ABOUT_VIEW}: update ABOUT_TAGLINES")
