@@ -53,7 +53,7 @@ The download buttons point to `releases/latest/download/SleepSteward.dmg`, the f
 the DMG that the app's `scripts/publish-release.sh` uploads with each release.
 
 The Sleep Steward Lite button leads to the App Store's home until it is on sale, and the home page
-leaves out ClamStop Lite (`LITE_ON_SALE = False`: the template parts between `<!-- lite -->` and
+leaves out Sleep Steward Lite (`LITE_ON_SALE = False`: the template parts between `<!-- lite -->` and
 `<!-- /lite -->`; owner's request, 2026-12-09). Once it is on sale: set `LITE_ON_SALE` and
 `APP_STORE_URL` in `build.py` to its product page and run **Deploy**.
 
@@ -122,7 +122,7 @@ Done on 2026-12-10: CNAME switched, hostname attached.
   in a template or a string. Write `{{@contact}}` alone in a string: it becomes the whole element,
   which `site.js` turns into a link.
 
-`help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in ClamStop Lite (the
+`help/` and `privacy/` are the pages behind **Help** and **Privacy Policy** in Sleep Steward Lite (the
 Mac App Store edition), and its App Store support and privacy URLs: no download or donation link
 there, no link to the home page or the publisher's site, and no mention of another edition. Help for
 Sleep Steward itself is in the questions of the home page.
@@ -132,7 +132,7 @@ Sleep Steward itself is in the questions of the home page.
 Four pages of Sleep Steward answer one search question each (the app's `docs/brand.md`, section 7b):
 `sleep-with-external-monitor/`, `hibernation/`, `lid-closed/` and `ai-agents/`, in every language
 and with the same English folder names (`fr/hibernation/`). They are listed in `GUIDES` in
-`build.py`, apart from `SUBPAGES` (ClamStop Lite's pages), with the commands of their "without an
+`build.py`, apart from `SUBPAGES` (Sleep Steward Lite's pages), with the commands of their "without an
 app" part, and share one template, `guide.html`: there `{{guide.page.x}}` reads the string
 `guide.<folder>.x`. Each guide has an `Article` about the app (`#app` of the home page) and a
 `FAQPage` of its three questions as `schema.org` data, and links to the other guides and the
@@ -210,7 +210,7 @@ The 404 page stays in English. UI names quoted in the texts are those of the app
 (the app's `Sources/SleepSteward/Localization`).
 
 The lead of the home page and the introduction of the help page are the taglines of the app's
-About tab (Sleep Steward and ClamStop Lite): the build reads them from `WelcomeView.swift` and the app's
+About tab (Sleep Steward and Sleep Steward Lite): the build reads them from `WelcomeView.swift` and the app's
 translations, so they have no entry in `strings/`. After changing them in the app, run the build
 and commit the pages.
 
